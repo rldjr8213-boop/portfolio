@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "세로 꽉 차게",
+  "version": "1.0.0",
+  "description": "세로 영상·이미지를 브라우저 높이에 꽉 차게 보여줍니다. 마우스를 올리면 나오는 버튼 또는 Alt+V.",
+  "icons": {"128": "icon.png"},
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["fit.js"],
+    "css": ["fit.css"],
+    "run_at": "document_idle",
+    "all_frames": true
+  }]
+}

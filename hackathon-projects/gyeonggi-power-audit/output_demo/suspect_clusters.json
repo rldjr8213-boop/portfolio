@@ -1,0 +1,711 @@
+{
+ "demo": true,
+ "data_label": "예시 데이터 (데모)",
+ "stats": {
+  "parcels_total": 32,
+  "buildings_total": 28,
+  "kepco_rows": 36,
+  "kepco_matched": 34,
+  "kepco_unmatched": 2,
+  "linked_parcels": 31,
+  "owners": 26,
+  "clusters": 4,
+  "high": 2,
+  "medium": 1,
+  "low": 1,
+  "tolerance_m": 1.0,
+  "edges": {
+   "T2": 4,
+   "T3": 2,
+   "T4": 1
+  },
+  "tag_counts": {
+   "T1": 1,
+   "T2": 3,
+   "T3": 1,
+   "T4": 1,
+   "T5": 1,
+   "T6": 2
+  }
+ },
+ "scoring": {
+  "weights": {
+   "T1_same_parcel_multi_meter": 40,
+   "T1_extra_meter_each": 10,
+   "T1_cap": 60,
+   "T2_adjacent_parcel": 25,
+   "T3_building_span": 25,
+   "T4_related_jibun": 20,
+   "T5_split_lot": 10,
+   "T6_contract_mix": 20,
+   "name_only_penalty": 10
+  },
+  "grades": {
+   "high": 65,
+   "medium": 35
+  },
+  "building_overlap": {
+   "min_area_m2": 5.0,
+   "min_ratio_of_building": 0.03
+  },
+  "residential_threshold_kwh": 200
+ },
+ "tags": {
+  "T1": "동일 지번 다중 계약/계량기",
+  "T2": "경계 연접 인접 필지 동일 명의",
+  "T3": "단일 건물 다중 필지 걸침",
+  "T4": "건축물대장 부속지번 일치",
+  "T5": "동일 본번 분할 필지",
+  "T6": "계약종별 혼용 위험"
+ },
+ "clusters": [
+  {
+   "id": "C-0001",
+   "score": 80,
+   "grade": "높음",
+   "tags": [
+    "T2",
+    "T3",
+    "T5",
+    "T6"
+   ],
+   "evidence": [
+    {
+     "code": "T2",
+     "label": "경계 연접 인접 필지 동일 명의",
+     "points": 25,
+     "detail": "120-1↔120-2 경계 맞닿음(0.00m), 접합 42.0m; 120-2↔120-3 경계 맞닿음(0.00m), 접합 42.0m"
+    },
+    {
+     "code": "T3",
+     "label": "단일 건물 다중 필지 걸침",
+     "points": 25,
+     "detail": "가나다정밀 제1공장(예시): 120-1 952㎡(32%), 120-2 1120㎡(37%), 120-3 952㎡(32%)"
+    },
+    {
+     "code": "T5",
+     "label": "동일 본번 분할 필지",
+     "points": 10,
+     "detail": "본번 120: 120-1, 120-2, 120-3"
+    },
+    {
+     "code": "T6",
+     "label": "계약종별 혼용 위험",
+     "points": 20,
+     "detail": "농사용 + 일반용 혼용 (실질 동일 사업장이면 농사용 요금 부당적용 의심)"
+    }
+   ],
+   "owner_key": "H:DEMOEEC1…",
+   "owner_name": "가***밀(주)",
+   "name_only": false,
+   "sigungu": "화성시 만세구",
+   "sigungu_list": [
+    "화성시 만세구"
+   ],
+   "pnus": [
+    "4159125324101200001",
+    "4159125324101200002",
+    "4159125324101200003"
+   ],
+   "n_parcels": 3,
+   "n_meters": 3,
+   "parcels": [
+    {
+     "pnu": "4159125324101200001",
+     "jibun": "120-1",
+     "address": "화성시 만세구 향남읍 상신리 120-1",
+     "sigungu": "화성시 만세구",
+     "area_m2": 1600.0,
+     "n_meters": 1,
+     "lon": 126.914358,
+     "lat": 37.098783,
+     "other_owner_meters": 0,
+     "buildings": [
+      "DEMO-B-H01"
+     ]
+    },
+    {
+     "pnu": "4159125324101200002",
+     "jibun": "120-2",
+     "address": "화성시 만세구 향남읍 상신리 120-2",
+     "sigungu": "화성시 만세구",
+     "area_m2": 1600.0,
+     "n_meters": 1,
+     "lon": 126.914803,
+     "lat": 37.098836,
+     "other_owner_meters": 0,
+     "buildings": [
+      "DEMO-B-H01"
+     ]
+    },
+    {
+     "pnu": "4159125324101200003",
+     "jibun": "120-3",
+     "address": "화성시 만세구 향남읍 상신리 120-3",
+     "sigungu": "화성시 만세구",
+     "area_m2": 1600.0,
+     "n_meters": 1,
+     "lon": 126.915249,
+     "lat": 37.098888,
+     "other_owner_meters": 0,
+     "buildings": [
+      "DEMO-B-H01"
+     ]
+    }
+   ],
+   "meters": [
+    {
+     "customer_id": "DEMO-0001",
+     "meter_no": "DM0001-A13D",
+     "pnu": "4159125324101200001",
+     "jibun": "120-1",
+     "contract_type": "농사용(을)",
+     "contract_class": "농사용",
+     "contract_kw": 95.0,
+     "monthly_kwh": 18400.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / Case1 공장 분할필지",
+     "pnu_status": "지번주소 변환",
+     "owner_name": "가***밀(주)"
+    },
+    {
+     "customer_id": "DEMO-0002",
+     "meter_no": "DM0002-47D4",
+     "pnu": "4159125324101200002",
+     "jibun": "120-2",
+     "contract_type": "일반용(갑)Ⅱ 고압A",
+     "contract_class": "일반용",
+     "contract_kw": 150.0,
+     "monthly_kwh": 26800.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / Case1",
+     "pnu_status": "PNU 컬럼",
+     "owner_name": "가***밀(주)"
+    },
+    {
+     "customer_id": "DEMO-0003",
+     "meter_no": "DM0003-C7E4",
+     "pnu": "4159125324101200003",
+     "jibun": "120-3",
+     "contract_type": "농사용(갑)",
+     "contract_class": "농사용",
+     "contract_kw": 40.0,
+     "monthly_kwh": 6200.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / Case1",
+     "pnu_status": "PNU 컬럼",
+     "owner_name": "가***밀(주)"
+    }
+   ],
+   "pairs": [
+    {
+     "type": "T2",
+     "a": "4159125324101200001",
+     "b": "4159125324101200002",
+     "distance_m": 0.0,
+     "shared_len_m": 42.0,
+     "a_jibun": "120-1",
+     "b_jibun": "120-2"
+    },
+    {
+     "type": "T2",
+     "a": "4159125324101200002",
+     "b": "4159125324101200003",
+     "distance_m": 0.0,
+     "shared_len_m": 42.0,
+     "a_jibun": "120-2",
+     "b_jibun": "120-3"
+    },
+    {
+     "type": "T3",
+     "a": "4159125324101200001",
+     "b": "4159125324101200002",
+     "building": "DEMO-B-H01",
+     "building_name": "가나다정밀 제1공장(예시)",
+     "building_area_m2": 3024.0,
+     "a_jibun": "120-1",
+     "b_jibun": "120-2"
+    },
+    {
+     "type": "T3",
+     "a": "4159125324101200001",
+     "b": "4159125324101200003",
+     "building": "DEMO-B-H01",
+     "building_name": "가나다정밀 제1공장(예시)",
+     "building_area_m2": 3024.0,
+     "a_jibun": "120-1",
+     "b_jibun": "120-3"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "DEMO-B-H01",
+     "spans": [
+      {
+       "pnu": "4159125324101200001",
+       "overlap_m2": 952.0,
+       "ratio": 0.315,
+       "jibun": "120-1"
+      },
+      {
+       "pnu": "4159125324101200002",
+       "overlap_m2": 1120.0,
+       "ratio": 0.37,
+       "jibun": "120-2"
+      },
+      {
+       "pnu": "4159125324101200003",
+       "overlap_m2": 952.0,
+       "ratio": 0.315,
+       "jibun": "120-3"
+      }
+     ],
+     "n_parcels_total": 3,
+     "edge": true
+    }
+   ],
+   "min_gap_m": 0.0,
+   "total_kwh": 51400.0,
+   "total_kw": 285.0,
+   "contract_classes": {
+    "농사용": 2,
+    "일반용": 1
+   },
+   "area_m2": 4800.0,
+   "lon": 126.914803,
+   "lat": 37.098836,
+   "bbox5179": [
+    947936.53,
+    1900153.62,
+    948060.93,
+    1900209.93
+   ]
+  },
+  {
+   "id": "C-0002",
+   "score": 70,
+   "grade": "높음",
+   "tags": [
+    "T1",
+    "T6"
+   ],
+   "evidence": [
+    {
+     "code": "T1",
+     "label": "동일 지번 다중 계약/계량기",
+     "points": 50,
+     "detail": "1035-7 계량기 3개"
+    },
+    {
+     "code": "T6",
+     "label": "계약종별 혼용 위험",
+     "points": 20,
+     "detail": "주택용 다중 계량 1035-7 3개 (월 사용량이 누진 1구간 상한 200kWh(기타계절) 바로 아래에 몰린 계량기 3개)"
+    }
+   ],
+   "owner_key": "H:DEMODA55…",
+   "owner_name": "한*시",
+   "name_only": false,
+   "sigungu": "수원시 팔달구",
+   "sigungu_list": [
+    "수원시 팔달구"
+   ],
+   "pnus": [
+    "4111514100110350007"
+   ],
+   "n_parcels": 1,
+   "n_meters": 3,
+   "parcels": [
+    {
+     "pnu": "4111514100110350007",
+     "jibun": "1035-7",
+     "address": "수원시 팔달구 인계동 1035-7",
+     "sigungu": "수원시 팔달구",
+     "area_m2": 280.0,
+     "n_meters": 3,
+     "lon": 127.032389,
+     "lat": 37.266512,
+     "other_owner_meters": 0,
+     "buildings": [
+      "DEMO-B-S03"
+     ]
+    }
+   ],
+   "meters": [
+    {
+     "customer_id": "DEMO-0101",
+     "meter_no": "DM0101-9032",
+     "pnu": "4111514100110350007",
+     "jibun": "1035-7",
+     "contract_type": "주택용(저압)",
+     "contract_class": "주택용",
+     "contract_kw": 3.0,
+     "monthly_kwh": 198.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / Case2 동일지번 3계량",
+     "pnu_status": "PNU 컬럼",
+     "owner_name": "한*시"
+    },
+    {
+     "customer_id": "DEMO-0102",
+     "meter_no": "DM0102-8A11",
+     "pnu": "4111514100110350007",
+     "jibun": "1035-7",
+     "contract_type": "주택용(저압)",
+     "contract_class": "주택용",
+     "contract_kw": 3.0,
+     "monthly_kwh": 195.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / Case2",
+     "pnu_status": "지번주소 변환",
+     "owner_name": "한*시"
+    },
+    {
+     "customer_id": "DEMO-0103",
+     "meter_no": "DM0103-E0B3",
+     "pnu": "4111514100110350007",
+     "jibun": "1035-7",
+     "contract_type": "주택용(저압)",
+     "contract_class": "주택용",
+     "contract_kw": 3.0,
+     "monthly_kwh": 199.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / Case2",
+     "pnu_status": "지번주소 변환",
+     "owner_name": "한*시"
+    }
+   ],
+   "pairs": [],
+   "buildings": [
+    {
+     "id": "DEMO-B-S03",
+     "spans": [
+      {
+       "pnu": "4111514100110350007",
+       "overlap_m2": 181.5,
+       "ratio": 1.0,
+       "jibun": "1035-7"
+      }
+     ],
+     "n_parcels_total": 1,
+     "edge": false
+    }
+   ],
+   "min_gap_m": null,
+   "total_kwh": 592.0,
+   "total_kw": 9.0,
+   "contract_classes": {
+    "주택용": 3
+   },
+   "area_m2": 280.0,
+   "lon": 127.032389,
+   "lat": 37.266512,
+   "bbox5179": [
+    958529.97,
+    1918713.99,
+    958548.67,
+    1918736.94
+   ]
+  },
+  {
+   "id": "C-0003",
+   "score": 45,
+   "grade": "중간",
+   "tags": [
+    "T2",
+    "T4"
+   ],
+   "evidence": [
+    {
+     "code": "T2",
+     "label": "경계 연접 인접 필지 동일 명의",
+     "points": 25,
+     "detail": "312↔313 간격 0.60m, 접합 30.8m"
+    },
+    {
+     "code": "T4",
+     "label": "건축물대장 부속지번 일치",
+     "points": 20,
+     "detail": "대표 312 ↔ 부속 313"
+    }
+   ],
+   "owner_key": "H:DEMO764B…",
+   "owner_name": "라***류(주)",
+   "name_only": false,
+   "sigungu": "용인시 처인구",
+   "sigungu_list": [
+    "용인시 처인구"
+   ],
+   "pnus": [
+    "4146125023103120000",
+    "4146125023103130000"
+   ],
+   "n_parcels": 2,
+   "n_meters": 2,
+   "parcels": [
+    {
+     "pnu": "4146125023103120000",
+     "jibun": "312",
+     "address": "용인시 처인구 포곡읍 둔전리 312",
+     "sigungu": "용인시 처인구",
+     "area_m2": 1200.0,
+     "n_meters": 1,
+     "lon": 127.232153,
+     "lat": 37.277189,
+     "other_owner_meters": 0,
+     "buildings": [
+      "DEMO-B-Y02"
+     ]
+    },
+    {
+     "pnu": "4146125023103130000",
+     "jibun": "313",
+     "address": "용인시 처인구 포곡읍 둔전리 313",
+     "sigungu": "용인시 처인구",
+     "area_m2": 1182.0,
+     "n_meters": 1,
+     "lon": 127.23258,
+     "lat": 37.277314,
+     "other_owner_meters": 0,
+     "buildings": [
+      "DEMO-B-Y03"
+     ]
+    }
+   ],
+   "meters": [
+    {
+     "customer_id": "DEMO-0201",
+     "meter_no": "DM0201-1A24",
+     "pnu": "4146125023103120000",
+     "jibun": "312",
+     "contract_type": "일반용(갑)Ⅰ",
+     "contract_class": "일반용",
+     "contract_kw": 60.0,
+     "monthly_kwh": 7800.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / Case3 창고",
+     "pnu_status": "PNU 컬럼",
+     "owner_name": "라***류(주)"
+    },
+    {
+     "customer_id": "DEMO-0202",
+     "meter_no": "DM0202-7EA9",
+     "pnu": "4146125023103130000",
+     "jibun": "313",
+     "contract_type": "일반용(갑)Ⅰ",
+     "contract_class": "일반용",
+     "contract_kw": 20.0,
+     "monthly_kwh": 2100.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / Case3 사무실",
+     "pnu_status": "지번주소 변환",
+     "owner_name": "라***류(주)"
+    }
+   ],
+   "pairs": [
+    {
+     "type": "T2",
+     "a": "4146125023103120000",
+     "b": "4146125023103130000",
+     "distance_m": 0.6,
+     "shared_len_m": 30.8,
+     "a_jibun": "312",
+     "b_jibun": "313"
+    },
+    {
+     "type": "T4",
+     "a": "4146125023103120000",
+     "b": "4146125023103130000",
+     "a_jibun": "312",
+     "b_jibun": "313"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "DEMO-B-Y02",
+     "spans": [
+      {
+       "pnu": "4146125023103120000",
+       "overlap_m2": 704.0,
+       "ratio": 1.0,
+       "jibun": "312"
+      }
+     ],
+     "n_parcels_total": 1,
+     "edge": false
+    },
+    {
+     "id": "DEMO-B-Y03",
+     "spans": [
+      {
+       "pnu": "4146125023103130000",
+       "overlap_m2": 504.0,
+       "ratio": 1.0,
+       "jibun": "313"
+      }
+     ],
+     "n_parcels_total": 1,
+     "edge": false
+    }
+   ],
+   "min_gap_m": 0.6,
+   "total_kwh": 9900.0,
+   "total_kw": 80.0,
+   "contract_classes": {
+    "일반용": 2
+   },
+   "area_m2": 2382.0,
+   "lon": 127.232365,
+   "lat": 37.277251,
+   "bbox5179": [
+    976230.91,
+    1919820.24,
+    976316.35,
+    1919875.79
+   ]
+  },
+  {
+   "id": "C-0004",
+   "score": 25,
+   "grade": "낮음",
+   "tags": [
+    "T2"
+   ],
+   "evidence": [
+    {
+     "code": "T2",
+     "label": "경계 연접 인접 필지 동일 명의",
+     "points": 25,
+     "detail": "330↔331 경계 맞닿음(0.00m), 접합 32.0m"
+    }
+   ],
+   "owner_key": "H:DEMO94CE…",
+   "owner_name": "김*시",
+   "name_only": false,
+   "sigungu": "용인시 처인구",
+   "sigungu_list": [
+    "용인시 처인구"
+   ],
+   "pnus": [
+    "4146125023103300000",
+    "4146125023103310000"
+   ],
+   "n_parcels": 2,
+   "n_meters": 2,
+   "parcels": [
+    {
+     "pnu": "4146125023103300000",
+     "jibun": "330",
+     "address": "용인시 처인구 포곡읍 둔전리 330",
+     "sigungu": "용인시 처인구",
+     "area_m2": 1200.0,
+     "n_meters": 1,
+     "lon": 127.23201,
+     "lat": 37.277502,
+     "other_owner_meters": 0,
+     "buildings": [
+      "DEMO-B-Y05"
+     ]
+    },
+    {
+     "pnu": "4146125023103310000",
+     "jibun": "331",
+     "address": "용인시 처인구 포곡읍 둔전리 331",
+     "sigungu": "용인시 처인구",
+     "area_m2": 1200.0,
+     "n_meters": 1,
+     "lon": 127.232433,
+     "lat": 37.277626,
+     "other_owner_meters": 0,
+     "buildings": [
+      "DEMO-B-Y06"
+     ]
+    }
+   ],
+   "meters": [
+    {
+     "customer_id": "DEMO-0204",
+     "meter_no": "DM0204-788E",
+     "pnu": "4146125023103300000",
+     "jibun": "330",
+     "contract_type": "일반용(갑)Ⅰ",
+     "contract_class": "일반용",
+     "contract_kw": 15.0,
+     "monthly_kwh": 1600.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / 참고(낮음): 연접 동일 명의",
+     "pnu_status": "PNU 컬럼",
+     "owner_name": "김*시"
+    },
+    {
+     "customer_id": "DEMO-0205",
+     "meter_no": "DM0205-9F05",
+     "pnu": "4146125023103310000",
+     "jibun": "331",
+     "contract_type": "일반용(갑)Ⅰ",
+     "contract_class": "일반용",
+     "contract_kw": 15.0,
+     "monthly_kwh": 1750.0,
+     "road_address": "",
+     "note": "예시 데이터 (데모) / 참고(낮음): 연접 동일 명의",
+     "pnu_status": "PNU 컬럼",
+     "owner_name": "김*시"
+    }
+   ],
+   "pairs": [
+    {
+     "type": "T2",
+     "a": "4146125023103300000",
+     "b": "4146125023103310000",
+     "distance_m": 0.0,
+     "shared_len_m": 32.0,
+     "a_jibun": "330",
+     "b_jibun": "331"
+    }
+   ],
+   "buildings": [
+    {
+     "id": "DEMO-B-Y05",
+     "spans": [
+      {
+       "pnu": "4146125023103300000",
+       "overlap_m2": 704.0,
+       "ratio": 1.0,
+       "jibun": "330"
+      }
+     ],
+     "n_parcels_total": 1,
+     "edge": false
+    },
+    {
+     "id": "DEMO-B-Y06",
+     "spans": [
+      {
+       "pnu": "4146125023103310000",
+       "overlap_m2": 704.0,
+       "ratio": 1.0,
+       "jibun": "331"
+      }
+     ],
+     "n_parcels_total": 1,
+     "edge": false
+    }
+   ],
+   "min_gap_m": 0.0,
+   "total_kwh": 3350.0,
+   "total_kw": 30.0,
+   "contract_classes": {
+    "일반용": 2
+   },
+   "area_m2": 2400.0,
+   "lon": 127.232221,
+   "lat": 37.277564,
+   "bbox5179": [
+    976218.25,
+    1919855.0,
+    976303.69,
+    1919910.56
+   ]
+  }
+ ]
+}

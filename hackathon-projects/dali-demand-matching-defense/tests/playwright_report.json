@@ -1,0 +1,117 @@
+{
+ "pc": {
+  "viewport": "1920x1080",
+  "console_errors": [],
+  "external_requests": [],
+  "rounds": [
+   {
+    "round": 1,
+    "drag_ok": true,
+    "placed": 6,
+    "budget_left": 12,
+    "used_ai": true,
+    "safety": 78,
+    "ok": 5,
+    "fail": 3,
+    "chains": 0,
+    "pass_": true,
+    "stamps_follow": 5,
+    "stamps_retry": 2
+   },
+   {
+    "round": 2,
+    "drag_ok": true,
+    "placed": 4,
+    "budget_left": 14,
+    "used_ai": true,
+    "safety": 82,
+    "ok": 8,
+    "fail": 2,
+    "chains": 0,
+    "pass_": true,
+    "stamps_follow": 10,
+    "stamps_retry": 0
+   },
+   {
+    "round": 3,
+    "drag_ok": true,
+    "placed": 3,
+    "budget_left": 12,
+    "used_ai": true,
+    "safety": 89,
+    "ok": 9,
+    "fail": 3,
+    "chains": 0,
+    "pass_": true,
+    "stamps_follow": 11,
+    "stamps_retry": 3
+   }
+  ],
+  "cleared": true,
+  "pause_ok": true,
+  "layout_issues": {},
+  "n_layout_issues": 0,
+  "stage_scale": 1.5,
+  "min_font_on_screen_px": 24
+ },
+ "mobile": {
+  "viewport": "844x390",
+  "console_errors": [],
+  "external_requests": [],
+  "rounds": [
+   {
+    "round": 1,
+    "drag_ok": true,
+    "placed": 6,
+    "budget_left": 12,
+    "used_ai": true,
+    "safety": 71,
+    "ok": 5,
+    "fail": 3,
+    "chains": 0,
+    "pass_": true,
+    "stamps_follow": 7,
+    "stamps_retry": 0
+   },
+   {
+    "round": 2,
+    "drag_ok": true,
+    "placed": 3,
+    "budget_left": 12,
+    "used_ai": true,
+    "safety": 68,
+    "ok": 7,
+    "fail": 3,
+    "chains": 0,
+    "pass_": true,
+    "stamps_follow": 9,
+    "stamps_retry": 2
+   },
+   {
+    "round": 3,
+    "drag_ok": true,
+    "placed": 4,
+    "budget_left": 13,
+    "used_ai": true,
+    "safety": 87,
+    "ok": 11,
+    "fail": 1,
+    "chains": 0,
+    "pass_": true,
+    "stamps_follow": 14,
+    "stamps_retry": 0
+   }
+  ],
+  "cleared": true,
+  "pause_ok": true,
+  "layout_issues": {},
+  "n_layout_issues": 0,
+  "stage_scale": 0.5416666984558105,
+  "min_font_on_screen_px": 8.7
+ },
+ "demo": {
+  "console_errors": [],
+  "first_stamp_at_s": 2.15,
+  "done_at_s": 58.2
+ }
+}

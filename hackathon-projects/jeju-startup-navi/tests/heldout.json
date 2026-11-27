@@ -1,0 +1,12 @@
+[
+ {"id": "H1", "q": "애월읍 커피숍 창업 어떻게 보세요", "intent": "site_check", "regions": ["애월읍"], "industry": "비알콜 음료점업"},
+ {"id": "H2", "q": "노형이랑 연동 중에 치킨 말고 피자 가게는 어디가 낫나요", "intent": "compare", "regions": ["노형동", "연동"], "industry": "피자, 햄버거, 샌드위치 및 유사 음식점업"},
+ {"id": "H3", "q": "협재 근처 펜션 성수기 언제예요?", "intent": "seasonality", "regions": ["한림읍"], "industry": "여관업"},
+ {"id": "H4", "q": "일도1동에서 뭐 차리면 좋을까", "intent": "region_profile", "regions": ["일도1동"], "industry": null},
+ {"id": "H5", "q": "이자카야 하기 괜찮은 동네 top 알려줘", "intent": "recommend", "regions": [], "industry": "기타 주점업"},
+ {"id": "H6", "q": "대정읍 마트 손님은 도민이 많아요 관광객이 많아요?", "intent": "site_check", "regions": ["대정읍"], "industry": "슈퍼마켓"},
+ {"id": "H7", "q": "제주 숙박 관련 데이터셋 있나요", "intent": "data_find", "regions": [], "industry": null},
+ {"id": "H8", "q": "서귀포 혁신도시 베이커리 경쟁 어때", "intent": "site_check", "regions": ["대륜동"], "industry": "빵 및 과자류 소매업"},
+ {"id": "H9", "q": "삼양동 마사지샵 괜찮을까요?", "intent": "site_check", "regions": ["삼양동"], "industry": "마사지업"},
+ {"id": "H10", "q": "부동산 중개업 하려면 어디가 좋아?", "intent": "unknown", "regions": [], "industry": null}
+]

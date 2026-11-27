@@ -1,0 +1,90 @@
+{
+ "question": "애월이랑 한림 중에 카페 어디가 나아?",
+ "intent": {
+  "question": "애월이랑 한림 중에 카페 어디가 나아?",
+  "intent": "compare",
+  "regions": [
+   "애월읍",
+   "한림읍"
+  ],
+  "industry": "비알콜 음료점업",
+  "industry_word": "카페",
+  "focus": [],
+  "parser": "rule",
+  "notes": []
+ },
+ "trace": [
+  {
+   "step": "1. 질문 이해",
+   "detail": "규칙 파서 → 의도=compare, 지역=['애월읍', '한림읍'], 업종=비알콜 음료점업 ('카페'→비알콜 음료점업)"
+  },
+  {
+   "step": "2. 데이터 찾기",
+   "detail": "큐레이션 카탈로그에서 748(local), 746(local), shops(local), 758(local), 495(login), 520(login) 선택 · 허브 공개 메타 1,258건 검색 결과 5건"
+  },
+  {
+   "step": "3. 도구 계획",
+   "detail": "region_rank → cross_check"
+  },
+  {
+   "step": "4. 도구 실행: region_rank",
+   "detail": "성공 · 수치 12개"
+  },
+  {
+   "step": "4. 도구 실행: cross_check",
+   "detail": "성공 · 수치 3개"
+  },
+  {
+   "step": "5. 수치 검증",
+   "detail": "리포트 숫자 47개 중 미검증 0개 → 통과"
+  },
+  {
+   "step": "6. 리포트 작성",
+   "detail": "템플릿 리포트, 차트 1개"
+  }
+ ],
+ "facts": {
+  "region_rank.r1_name": "애월읍",
+  "region_rank.r1_amount": 735.1,
+  "region_rank.r1_growth": -23.7,
+  "region_rank.r1_tourist": 60.9,
+  "region_rank.r1_shops": 221.0,
+  "region_rank.r1_sat": 1.78,
+  "region_rank.r2_name": "한림읍",
+  "region_rank.r2_amount": 238.4,
+  "region_rank.r2_growth": -27.8,
+  "region_rank.r2_tourist": 58.8,
+  "region_rank.r2_shops": 143.0,
+  "region_rank.r2_sat": 3.54,
+  "region_rank._tbl_0_2019 이용금액(백만원)": 735.1,
+  "region_rank._tbl_0_2017→2019 증감(%)": -23.7,
+  "region_rank._tbl_0_관광객 비중(%)": 60.9,
+  "region_rank._tbl_0_성수기/비수기 배율": 2.06,
+  "region_rank._tbl_0_동종 점포 수(2026)": 221.0,
+  "region_rank._tbl_0_포화 지수": 1.78,
+  "region_rank._tbl_0_최소 월 이용자수(2019)": 3659.0,
+  "region_rank._tbl_1_2019 이용금액(백만원)": 238.4,
+  "region_rank._tbl_1_2017→2019 증감(%)": -27.8,
+  "region_rank._tbl_1_관광객 비중(%)": 58.8,
+  "region_rank._tbl_1_성수기/비수기 배율": 2.82,
+  "region_rank._tbl_1_동종 점포 수(2026)": 143.0,
+  "region_rank._tbl_1_포화 지수": 3.54,
+  "region_rank._tbl_1_최소 월 이용자수(2019)": 1092.0,
+  "cross_check.match_746_758": 100.0,
+  "cross_check.cells_exact_match": 97.23899913718724,
+  "cross_check.cells_compared": 1159
+ },
+ "verification": {
+  "report": {
+   "total_numbers": 93,
+   "unverified": [],
+   "passed": true
+  },
+  "first_pass": {
+   "total_numbers": 47,
+   "unverified": [],
+   "passed": true
+  }
+ },
+ "elapsed_s": 0.15
+}

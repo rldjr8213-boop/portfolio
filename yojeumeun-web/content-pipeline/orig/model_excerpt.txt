@@ -1,0 +1,521 @@
+    super.dispose();
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<AppState>.value(
+      value: _state,
+      child: Consumer<AppState>(
+        builder: (context, state, child) {
+          final Widget home;
+          if (state.loading) {
+            home = const _LoadingScreen();
+          } else if (state.error != null || state.week == null) {
+            home = _ErrorScreen(
+              message: state.error ?? '
+              onRetry: state.bootstrap,
+            );
+          } else if (state.needsOnboarding) {
+            home = const OnboardingScreen();
+          } else {
+            home = const ShellScreen();
+          }
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: appOverlay,
+            child: MaterialApp(
+              title: '
+              debugShowCheckedModeBanner: false,
+              theme: buildAppTheme(),
+              locale: const Locale('ko'),
+              supportedLocales: const [Locale('ko')],
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
+              home: home,
+            ),
+          );
+        },
+      ),
+class _LoadingScreen extends StatelessWidget {
+  const _LoadingScreen();
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      key: Key('loading-screen'),
+      backgroundColor: AppColors.bg,
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppLogo(size: 48),
+            SizedBox(height: 16),
+            Text('
+', style: AppType.body),
+          ],
+        ),
+      ),
+class _ErrorScreen extends StatelessWidget {
+  const _ErrorScreen({required this.message, required this.onRetry});
+  final String message;
+  final Future<void> Function() onRetry;
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const AppLogo(size: 48),
+              const SizedBox(height: 16),
+              Text(
+                message,
+                style: AppType.cardTitle,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                '
+                style: AppType.body,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+              PrimaryButton(
+                label: '
+                onPressed: () {
+                  onRetry();
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+package:yojeumeun/app.dart
+Ifile:///agent/repos/tmp-8e13bb5a10d7aea6/lib/data/content_repository.dart
+import 'dart:convert';
+import 'package:flutter/services.dart';
+import '../models/content.dart';
+/// Local weekly bundle. The JSON shape is the same document a later
+/// Firebase or remote JSON feed can return.
+class ContentRepository {
+  ContentRepository({AssetBundle? bundle}) : bundle = bundle ?? rootBundle;
+  final AssetBundle bundle;
+  Future<WeekBundle> load() async {
+    final indexRaw = await bundle.loadString('assets/content/index.json');
+    final index = asMap(jsonDecode(indexRaw), 'index');
+    final weekId = asString(index, 'currentWeekId');
+    final weekRaw = await bundle.loadString(
+      'assets/content/weeks/$weekId.json',
+    return parseWeekBundle(jsonDecode(weekRaw));
+.package:yojeumeun/data/content_repository.dart
+6file:///agent/repos/tmp-8e13bb5a10d7aea6/lib/main.dart
+import 'package:material_ui/material_ui.dart';
+import 'app.dart';
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const YojeumeunApp());
+package:yojeumeun/main.dart
+@file:///agent/repos/tmp-8e13bb5a10d7aea6/lib/models/content.dart
+4enum GenerationId {
+  babyboom,
+  alpha;
+  static GenerationId? tryParse(String? raw) {
+    if (raw == null) return null;
+    for (final id in GenerationId.values) {
+      if (id.name == raw) return id;
+    return null;
+  bool get canBeSelf => this != GenerationId.alpha;
+  String get label => switch (this) {
+    GenerationId.babyboom => '
+    GenerationId.x => 'X
+    GenerationId.m => 'M
+    GenerationId.z => 'Z
+    GenerationId.alpha => '
+  String get years => switch (this) {
+    GenerationId.babyboom => '1955
+    GenerationId.x => '1965
+    GenerationId.m => '1981
+    GenerationId.z => '1997
+    GenerationId.alpha => '2013
+  String get shortMark => switch (this) {
+    GenerationId.babyboom => '
+    GenerationId.x => 'X',
+    GenerationId.m => 'M',
+    GenerationId.z => 'Z',
+    GenerationId.alpha => '
+  String get subject {
+    final last = label.runes.last;
+    final hangul = last >= 0xAC00 && last <= 0xD7A3;
+    final hasBatchim = hangul && (last - 0xAC00) % 28 != 0;
+    return hasBatchim ? '$label
+' : '$label
+String pairKey(GenerationId mine, GenerationId other) =>
+    '${mine.name}-${other.name}';
+String pairChipLabel(GenerationId mine, GenerationId other) =>
+    '${mine.label} 
+ ${other.label}';
+class WeekInfo {
+  const WeekInfo({
+    required this.id,
+    required this.label,
+    required this.rangeLabel,
+    required this.headline,
+    required this.updatedAt,
+  final String id;
+  final String label;
+  final String rangeLabel;
+  final String headline;
+  final String updatedAt;
+class ChromeCopy {
+  const ChromeCopy({
+    required this.fictional,
+    required this.onboardingBadge,
+    required this.homeBadge,
+    required this.videoBadge,
+    required this.quizBadge,
+    required this.slangBadge,
+    required this.issueBadge,
+    required this.disclaimer,
+  final bool fictional;
+  final String onboardingBadge;
+  final String homeBadge;
+  final String videoBadge;
+  final String quizBadge;
+  final String slangBadge;
+  final String issueBadge;
+  final String disclaimer;
+  String? badge(String value) =>
+      fictional && value.trim().isNotEmpty ? value : null;
+class EyeLevelText {
+  const EyeLevelText({required this.source, required this.byGeneration});
+  final String source;
+  final Map<String, String> byGeneration;
+  String forGeneration(GenerationId id) => byGeneration[id.name] ?? source;
+class Issue {
+  const Issue({
+    required this.id,
+    required this.title,
+    required this.originGeneration,
+    required this.scopeLabel,
+    required this.hook,
+    required this.exampleSentence,
+    required this.exampleNote,
+    required this.summaries,
+    required this.explanations,
+    required this.relatedSlangIds,
+  final String id;
+  final String title;
+  final String originGeneration;
+  final String scopeLabel;
+  final String hook;
+  final String exampleSentence;
+  final String exampleNote;
+  final Map<String, String> summaries;
+  final EyeLevelText explanations;
+  final List<String> relatedSlangIds;
+  String summaryFor(GenerationId id) =>
+      summaries[id.name] ?? explanations.forGeneration(id);
+class Slang {
+  const Slang({
+    required this.id,
+    required this.term,
+    required this.generation,
+    required this.hook,
+    required this.cardLines,
+    required this.exampleSentence,
+    required this.exampleNote,
+    required this.explanations,
+    required this.relatedIssueId,
+  final String id;
+  final String term;
+  final String generation;
+  final String hook;
+  final Map<String, String> cardLines;
+  final String exampleSentence;
+  final String exampleNote;
+  final EyeLevelText explanations;
+  final String? relatedIssueId;
+  String cardLineFor(GenerationId id) => cardLines[id.name] ?? term;
+  GenerationId? get generationId => GenerationId.tryParse(generation);
+enum VideoPlatform {
+  tiktok,
+  shorts,
+  youtube;
+  static VideoPlatform parse(String raw) {
+    for (final platform in VideoPlatform.values) {
+      if (platform.name == raw) return platform;
+    throw FormatException('
+: $raw');
+  String get badge => switch (this) {
+    VideoPlatform.tiktok => '
+    VideoPlatform.shorts => '
+    VideoPlatform.youtube => '
+class VideoItem {
+  const VideoItem({
+    required this.id,
+    required this.platform,
+    required this.url,
+    required this.title,
+    required this.creator,
+    required this.duration,
+    required this.thumbnailUrl,
+    required this.featured,
+    required this.summaries,
+    required this.linkedSlangIds,
+  final String id;
+  final VideoPlatform platform;
+  final String url;
+  final String title;
+  final String creator;
+  final String duration;
+  final String? thumbnailUrl;
+  final bool featured;
+  final Map<String, String> summaries;
+  final List<String> linkedSlangIds;
+  String summaryFor(GenerationId mine, GenerationId other, WeekBundle week) {
+    final direct = summaries[pairKey(mine, other)];
+    if (direct != null && direct.trim().isNotEmpty) return direct;
+    final slang = linkedSlangIds.isEmpty
+        ? null
+        : week.slangById(linkedSlangIds.first);
+    final line = slang?.explanations.forGeneration(mine) ?? title;
+    return '${mine.shortMark}
+${other.shortMark} 
+ $line';
+class QuizChoice {
+  const QuizChoice({required this.id, required this.text});
+  final String id;
+  final String text;
+class QuizQuestion {
+  const QuizQuestion({
+    required this.id,
+    required this.topic,
+    required this.prompt,
+    required this.choices,
+    required this.answerId,
+    required this.explanation,
+  final String id;
+  final String topic;
+  final String prompt;
+  final List<QuizChoice> choices;
+  final String answerId;
+  final String explanation;
+  QuizChoice? get answer {
+    for (final choice in choices) {
+      if (choice.id == answerId) return choice;
+    return null;
+class WeekBundle {
+  const WeekBundle({
+    required this.week,
+    required this.chrome,
+    required this.issues,
+    required this.slangs,
+    required this.videos,
+    required this.quiz,
+  final WeekInfo week;
+  final ChromeCopy chrome;
+  final List<Issue> issues;
+  final List<Slang> slangs;
+  final List<VideoItem> videos;
+  final List<QuizQuestion> quiz;
+  Issue? issueById(String id) {
+    for (final issue in issues) {
+      if (issue.id == id) return issue;
+    return null;
+  Slang? slangById(String id) {
+    for (final slang in slangs) {
+      if (slang.id == id) return slang;
+    return null;
+  VideoItem? get featuredVideo {
+    for (final video in videos) {
+      if (video.featured) return video;
+    return videos.isEmpty ? null : videos.first;
+Map<String, dynamic> asMap(Object? value, String field) {
+  if (value is Map<String, dynamic>) return value;
+  if (value is Map) {
+    return value.map((key, item) => MapEntry(key.toString(), item));
+  throw FormatException('$field 
+String asString(Map<String, dynamic> json, String key) {
+  final value = json[key];
+  if (value is! String || value.trim().isEmpty) {
+    throw FormatException('$key 
+  return value;
+Map<String, String> generationMap(Object? raw, String field) {
+  final map = asMap(raw, field);
+  final parsed = <String, String>{};
+  for (final id in GenerationId.values) {
+    final text = map[id.name];
+    if (text is! String || text.trim().isEmpty) {
+      throw FormatException('$field 
+ ${id.name} 
+    parsed[id.name] = text;
+  return parsed;
+Map<String, String> pairMap(Object? raw, String field) {
+  final map = asMap(raw, field);
+  final parsed = <String, String>{};
+  for (final mine in GenerationId.values) {
+    for (final other in GenerationId.values) {
+      if (mine == other) continue;
+      final key = pairKey(mine, other);
+      final text = map[key];
+      if (text is! String || text.trim().isEmpty) {
+        throw FormatException('$field 
+      parsed[key] = text;
+  return parsed;
+EyeLevelText parseEyeLevel(Object? raw, String field) {
+  final map = asMap(raw, field);
+  return EyeLevelText(
+    source: asString(map, 'source'),
+    byGeneration: generationMap(map['byGeneration'], '$field.byGeneration'),
+List<String> stringList(Object? raw) {
+  if (raw == null) return const [];
+  if (raw is! List) throw FormatException('
+  return raw
+      .map((item) => item.toString())
+      .where((item) => item.isNotEmpty)
+      .toList();
+WeekBundle parseWeekBundle(Object? raw) {
+  final json = asMap(raw, 'week');
+  final version = json['schemaVersion'];
+  if (version != 1) {
+    throw FormatException('
+: $version');
+  final weekJson = asMap(json['week'], 'week');
+  final chromeJson = asMap(json['chrome'], 'chrome');
+  final issues = (json['issues'] as List? ?? const []).map((item) {
+    final map = asMap(item, 'issue');
+    return Issue(
+      id: asString(map, 'id'),
+      title: asString(map, 'title'),
+      originGeneration: asString(map, 'originGeneration'),
+      scopeLabel: asString(map, 'scopeLabel'),
+      hook: asString(map, 'hook'),
+      exampleSentence: asString(map, 'exampleSentence'),
+      exampleNote: asString(map, 'exampleNote'),
+      summaries: generationMap(map['summaries'], '${map['id']} summaries'),
+      explanations: parseEyeLevel(
+        map['explanations'],
+        '${map['id']} explanations',
+      ),
+      relatedSlangIds: stringList(map['relatedSlangIds']),
+  }).toList();
+  final slangs = (json['slangs'] as List? ?? const []).map((item) {
+    final map = asMap(item, 'slang');
+    final generation = asString(map, 'generation');
+    if (GenerationId.tryParse(generation) == null) {
+      throw FormatException('
+: $generation');
+    final related = map['relatedIssueId'];
+    return Slang(
+      id: asString(map, 'id'),
+      term: asString(map, 'term'),
+      generation: generation,
+      hook: asString(map, 'hook'),
+      cardLines: generationMap(map['cardLines'], '${map['id']} cardLines'),
+      exampleSentence: asString(map, 'exampleSentence'),
+      exampleNote: asString(map, 'exampleNote'),
+      explanations: parseEyeLevel(
+        map['explanations'],
+        '${map['id']} explanations',
+      ),
+      relatedIssueId: related is String && related.isNotEmpty ? related : null,
+  }).toList();
+  final videos = (json['videos'] as List? ?? const []).map((item) {
+    final map = asMap(item, 'video');
+    final thumb = map['thumbnailUrl'];
+    return VideoItem(
+      id: asString(map, 'id'),
+      platform: VideoPlatform.parse(asString(map, 'platform')),
+      url: asString(map, 'url'),
+      title: asString(map, 'title'),
+      creator: asString(map, 'creator'),
+      duration: asString(map, 'duration'),
+      thumbnailUrl: thumb is String && thumb.trim().isNotEmpty ? thumb : null,
+      featured: map['featured'] == true,
+      summaries: pairMap(map['summaries'], '${map['id']} summaries'),
+      linkedSlangIds: stringList(map['linkedSlangIds']),
+  }).toList();
+  final quiz = (json['quiz'] as List? ?? const []).map((item) {
+    final map = asMap(item, 'quiz');
+    final choices = (map['choices'] as List? ?? const []).map((choice) {
+      final choiceMap = asMap(choice, 'choice');
+      return QuizChoice(
+        id: asString(choiceMap, 'id'),
+        text: asString(choiceMap, 'text'),
+      );
+    }).toList();
+    if (choices.length < 2) {
+      throw FormatException('${map['id']} 
+    final answerId = asString(map, 'answerId');
+    if (!choices.any((choice) => choice.id == answerId)) {
+      throw FormatException('${map['id']} 
+    return QuizQuestion(
+      id: asString(map, 'id'),
+      topic: asString(map, 'topic'),
+      prompt: asString(map, 'prompt'),
+      choices: choices,
+      answerId: answerId,
+      explanation: asString(map, 'explanation'),
+  }).toList();
+  final bundle = WeekBundle(
+    week: WeekInfo(
+      id: asString(weekJson, 'id'),
+      label: asString(weekJson, 'label'),
+      rangeLabel: asString(weekJson, 'rangeLabel'),
+      headline: asString(weekJson, 'headline'),
+      updatedAt: asString(weekJson, 'updatedAt'),
+    chrome: ChromeCopy(
+      fictional: chromeJson['fictional'] == true,
+      onboardingBadge: asString(chromeJson, 'onboardingBadge'),
+      homeBadge: asString(chromeJson, 'homeBadge'),
+      videoBadge: asString(chromeJson, 'videoBadge'),
+      quizBadge: asString(chromeJson, 'quizBadge'),
+      slangBadge: asString(chromeJson, 'slangBadge'),
+      issueBadge: asString(chromeJson, 'issueBadge'),
+      disclaimer: asString(chromeJson, 'disclaimer'),
+    issues: issues,
+    slangs: slangs,
+    videos: videos,
+    quiz: quiz,
+  _validateLinks(bundle);
+  return bundle;
+void _validateLinks(WeekBundle bundle) {
+  final issueIds = bundle.issues.map((issue) => issue.id).toSet();
+  final slangIds = bundle.slangs.map((slang) => slang.id).toSet();
+  for (final issue in bundle.issues) {
+    for (final id in issue.relatedSlangIds) {
+      if (!slangIds.contains(id)) {
+        throw FormatException('${issue.id} 
+  for (final slang in bundle.slangs) {
+    final related = slang.relatedIssueId;
+    if (related != null && !issueIds.contains(related)) {
+      throw FormatException('${slang.id} 
+ $related 
+  for (final video in bundle.videos) {
+    for (final id in video.linkedSlangIds) {
+      if (!slangIds.contains(id)) {
+        throw FormatException('${video.id} 
+%;/#91L#
+@!%)+O)F9
+2@464666
+%package:yojeumeun/models/content.dart
+Jfile:///agent/repos/tmp-8e13bb5a10d7aea6/lib/screens/bookmarks_screen.dart
+Pimport 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../state/app_state.dart';
+import '../theme/app_theme.dart';
+import '../widgets/chrome.dart';
+import 'detail_screen.dart';
+class BookmarksScreen extends StatelessWidget {
+  const BookmarksScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<AppState>();
+    final week = state.week;
+    if (week == null) return const SizedBox.shrink();
+    final items = <_Mark>[];
+    for (final id in state.bookmarks) {
+      final slang = week.slangById(id);
+      if (slang != null) {
+        items.add(
+          _Mark(
+            id: id,
+            kind: '

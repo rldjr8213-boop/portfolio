@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>세로영상 꽉채우기</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img class="logo" src="icons/icon32.png" alt="" width="20" height="20">
+    <h1>세로영상 꽉채우기</h1>
+  </header>
+
+  <p id="status" class="status" hidden></p>
+
+  <section>
+    <div class="label">화면 채우기</div>
+    <div class="seg" role="group" aria-label="화면 채우기">
+      <button type="button" data-mode="off" aria-pressed="true">끄기</button>
+      <button type="button" data-mode="fit" aria-pressed="false">맞춤</button>
+      <button type="button" data-mode="fill" aria-pressed="false">꽉채우기</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">확대</div>
+    <div class="zoom-row">
+      <button type="button" id="zoom-out" class="icon-btn" title="축소" aria-label="축소">−</button>
+      <div id="zoom" class="zoom-val">100%</div>
+      <button type="button" id="zoom-in" class="icon-btn" title="확대" aria-label="확대">+</button>
+    </div>
+    <button type="button" id="reset" class="reset-btn">초기화</button>
+  </section>
+
+  <section>
+    <div class="label">화질</div>
+    <div class="seg" role="group" aria-label="화질">
+      <button type="button" data-qmode="off" aria-pressed="true">끄기</button>
+      <button type="button" data-qmode="sharp" aria-pressed="false">선명하게</button>
+      <button type="button" data-qmode="fsr" aria-pressed="false"><span>고화질</span><small>(FSR)</small></button>
+    </div>
+    <div class="strength" id="strength-wrap">
+      <div class="label-row">
+        <span class="label">선명도 세기</span>
+        <span id="strength-val">50%</span>
+      </div>
+      <input type="range" id="strength" min="0" max="100" step="1" value="50" aria-label="선명도 세기">
+    </div>
+  </section>
+
+
+  <section class="keepbg-sec">
+    <div class="toggle-row">
+      <div class="toggle-copy">
+        <div class="label">백그라운드 재생 유지</div>
+        <p class="toggle-sub">다른 창·모니터를 눌러도 영상이 멈추지 않아요</p>
+      </div>
+      <button type="button" id="keepbg" class="switch" role="switch" aria-checked="false" aria-label="백그라운드 재생 유지"></button>
+    </div>
+    <p id="keepbg-hint" class="apply-hint" hidden>새로고침 후 적용</p>
+  </section>
+
+  <p class="hints">
+    단축키 · Alt+Z 화면 · Alt+Q 화질<br>
+    Alt+= / Alt+− 확대 · Alt+0 초기화<br>
+    Alt+[ / Alt+] 선명도 · Alt+B 백그라운드 재생
+  </p>
+  <script src="popup.js"></script>
+</body>
+</html>

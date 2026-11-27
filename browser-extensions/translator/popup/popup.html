@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>바로번역</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="mark">바로번역</p>
+        <h1>외국어를 한국어로</h1>
+      </div>
+      <button id="open-options" type="button">설정</button>
+    </header>
+
+    <section class="card">
+      <label for="source">번역할 문장</label>
+      <textarea id="source" rows="5" placeholder="일본어, 중국어, 영어, 러시아어 문장을 붙여 넣으세요. Ctrl+Enter로 번역합니다."></textarea>
+      <div class="row">
+        <button id="translate" type="button" class="primary">번역하기</button>
+        <button id="clear" type="button" class="ghost">지우기</button>
+      </div>
+    </section>
+
+    <section id="result-card" class="card" hidden>
+      <div class="row spread">
+        <span id="detected" class="chip">감지 중</span>
+        <button id="copy" type="button" class="ghost">번역 복사</button>
+      </div>
+      <p id="result"></p>
+      <p id="original" class="original" hidden></p>
+      <p id="note" class="note" hidden></p>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+
+    <footer>
+      <div class="row">
+        <button id="translate-page" type="button" class="primary">이 페이지 번역</button>
+        <button id="restore-page" type="button" class="ghost">원문 복원</button>
+      </div>
+      <div class="row">
+        <button id="translate-images" type="button" class="ghost">페이지 이미지 모두 번역</button>
+      </div>
+      <p class="hint">선택 Alt+Shift+T · 페이지 Alt+Shift+P · 이미지 Alt+Shift+I</p>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light;
+  --ink: #1c1915;
+  --muted: #6d655b;
+  --line: #e6dccb;
+  --paper: #f4efe6;
+  --card: #fffdf8;
+  --navy: #1e3a5f;
+  --red: #c4493a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 360px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+body {
+  padding: 14px;
+}
+
+.top, .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top, .row.spread { justify-content: space-between; }
+
+.mark {
+  margin: 0;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 2px 0 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+button, textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled { opacity: 0.55; cursor: progress; }
+
+.primary { background: var(--navy); color: white; }
+.ghost { background: transparent; color: var(--navy); border: 1px solid rgba(30, 58, 95, 0.28); }
+.primary:hover { background: #16304f; }
+.ghost:hover { background: rgba(30, 58, 95, 0.06); }
+
+.card {
+  margin-top: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 96px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+textarea:focus, button:focus-visible {
+  outline: 3px solid #f2c14e;
+  outline-offset: 1px;
+}
+
+.row { margin-top: 10px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#result, .original, .note, .status, .hint {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#result {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.original, .note {
+  margin: 8px 0 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: #f6f1e7;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.status {
+  min-height: 1.2em;
+  margin: 10px 2px 0;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status.ok { color: var(--navy); }
+
+footer { margin-top: 12px; }
+
+.hint {
+  margin: 8px 2px 0;
+  color: var(--muted);
+  font-size: 11px;
+}

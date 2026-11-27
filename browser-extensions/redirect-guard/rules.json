@@ -1,0 +1,177 @@
+[
+ {
+  "id": 1,
+  "priority": 2,
+  "action": {
+   "type": "redirect",
+   "redirect": {
+    "extensionPath": "/blocked.html"
+   }
+  },
+  "condition": {
+   "requestDomains": [
+    "s.click.aliexpress.com",
+    "click.aliexpress.com",
+    "star.aliexpress.com",
+    "a.aliexpress.com",
+    "go.aliexpress.com",
+    "sale.aliexpress.com",
+    "addon-analytic.com",
+    "popads.net",
+    "popcash.net",
+    "popunder.net",
+    "propellerads.com",
+    "propellerclick.com",
+    "oclasrv.com",
+    "onclickads.net",
+    "onclkds.com",
+    "onclickperformance.com",
+    "rtmark.net",
+    "propu.sh",
+    "adsterra.com",
+    "adsterratech.com",
+    "highperformanceformat.com",
+    "profitabledisplaynetwork.com",
+    "effectiveratecpm.com",
+    "effectivegatecpm.com",
+    "exoclick.com",
+    "exosrv.com",
+    "realsrv.com",
+    "magsrv.com",
+    "pemsrv.com",
+    "juicyads.com",
+    "hilltopads.net",
+    "hilltopads.com",
+    "clickadu.com",
+    "clickadu.net",
+    "admaven.com",
+    "ad-maven.com",
+    "popmyads.com",
+    "richpush.co",
+    "pushground.com",
+    "galaksion.com",
+    "clickaine.com",
+    "monetag.com",
+    "dolohen.com",
+    "adcash.com",
+    "trafficstars.com",
+    "tsyndicate.com",
+    "zeropark.com",
+    "adskeeper.com",
+    "admitad.com",
+    "alitems.com",
+    "alitems.site",
+    "epn.bz",
+    "aliclick.shop",
+    "temu.to"
+   ],
+   "resourceTypes": [
+    "main_frame"
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "priority": 2,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "s.click.aliexpress.com",
+    "click.aliexpress.com",
+    "star.aliexpress.com",
+    "a.aliexpress.com",
+    "go.aliexpress.com",
+    "sale.aliexpress.com",
+    "addon-analytic.com",
+    "popads.net",
+    "popcash.net",
+    "popunder.net",
+    "propellerads.com",
+    "propellerclick.com",
+    "oclasrv.com",
+    "onclickads.net",
+    "onclkds.com",
+    "onclickperformance.com",
+    "rtmark.net",
+    "propu.sh",
+    "adsterra.com",
+    "adsterratech.com",
+    "highperformanceformat.com",
+    "profitabledisplaynetwork.com",
+    "effectiveratecpm.com",
+    "effectivegatecpm.com",
+    "exoclick.com",
+    "exosrv.com",
+    "realsrv.com",
+    "magsrv.com",
+    "pemsrv.com",
+    "juicyads.com",
+    "hilltopads.net",
+    "hilltopads.com",
+    "clickadu.com",
+    "clickadu.net",
+    "admaven.com",
+    "ad-maven.com",
+    "popmyads.com",
+    "richpush.co",
+    "pushground.com",
+    "galaksion.com",
+    "clickaine.com",
+    "monetag.com",
+    "dolohen.com",
+    "adcash.com",
+    "trafficstars.com",
+    "tsyndicate.com",
+    "zeropark.com",
+    "adskeeper.com",
+    "admitad.com",
+    "alitems.com",
+    "alitems.site",
+    "epn.bz",
+    "aliclick.shop",
+    "temu.to"
+   ],
+   "resourceTypes": [
+    "sub_frame",
+    "script",
+    "xmlhttprequest",
+    "ping",
+    "image",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 3,
+  "priority": 2,
+  "action": {
+   "type": "redirect",
+   "redirect": {
+    "extensionPath": "/blocked.html"
+   }
+  },
+  "condition": {
+   "regexFilter": "^https?://([a-z0-9-]+\\.)*aliexpress\\.[a-z.]+/.*[?&](aff_fcid|aff_fsk|aff_platform|aff_trace_key|aff_short_key|aff_request_id|afSmartRedirect)=",
+   "isUrlFilterCaseSensitive": false,
+   "resourceTypes": [
+    "main_frame"
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "priority": 2,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "regexFilter": "^https?://([a-z0-9-]+\\.)*aliexpress\\.[a-z.]+/.*[?&](aff_fcid|aff_fsk|aff_platform|aff_trace_key|aff_short_key|aff_request_id|afSmartRedirect)=",
+   "isUrlFilterCaseSensitive": false,
+   "resourceTypes": [
+    "sub_frame"
+   ]
+  }
+ }
+]

@@ -1,0 +1,24 @@
+{
+  "_설명": "위약 의심 점수표. 숫자만 바꿔서 기준을 조정할 수 있습니다. 합계는 0~100으로 잘립니다.",
+  "weights": {
+    "T1_same_parcel_multi_meter": 40,
+    "T1_extra_meter_each": 10,
+    "T1_cap": 60,
+    "T2_adjacent_parcel": 25,
+    "T3_building_span": 25,
+    "T4_related_jibun": 20,
+    "T5_split_lot": 10,
+    "T6_contract_mix": 20,
+    "name_only_penalty": 10
+  },
+  "grades": {
+    "high": 65,
+    "medium": 35
+  },
+  "building_overlap": {
+    "_설명": "건물 폴리곤이 필지와 겹치는 면적이 아래 두 기준을 모두 넘어야 '걸침'으로 인정 (지적불부합 미세 겹침 오탐 방지)",
+    "min_area_m2": 5.0,
+    "min_ratio_of_building": 0.03
+  },
+  "residential_threshold_kwh": 200
+}

@@ -1,0 +1,51 @@
+{
+ "question": "제주 관광객 관련 데이터 뭐 있어?",
+ "intent": {
+  "question": "제주 관광객 관련 데이터 뭐 있어?",
+  "intent": "data_find",
+  "regions": [],
+  "industry": null,
+  "industry_word": null,
+  "focus": [
+   "tourist"
+  ],
+  "parser": "rule",
+  "notes": []
+ },
+ "trace": [
+  {
+   "step": "1. 질문 이해",
+   "detail": "규칙 파서 → 의도=data_find, 지역=-, 업종=-"
+  },
+  {
+   "step": "2. 데이터 찾기",
+   "detail": "큐레이션 카탈로그에서 746(local), 520(login), 591(login) 선택 · 허브 공개 메타 1,258건 검색 결과 8건"
+  },
+  {
+   "step": "3. 도구 계획",
+   "detail": "분석 도구 없음(데이터 안내/도움말)"
+  },
+  {
+   "step": "5. 수치 검증",
+   "detail": "리포트 숫자 85개 중 미검증 0개 → 통과"
+  },
+  {
+   "step": "6. 리포트 작성",
+   "detail": "템플릿 리포트, 차트 0개"
+  }
+ ],
+ "facts": {},
+ "verification": {
+  "report": {
+   "total_numbers": 85,
+   "unverified": [],
+   "passed": true
+  },
+  "first_pass": {
+   "total_numbers": 85,
+   "unverified": [],
+   "passed": true
+  }
+ },
+ "elapsed_s": 0.02
+}

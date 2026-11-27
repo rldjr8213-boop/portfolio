@@ -1,0 +1,22 @@
+[
+ {"id": 1, "q": "애월에 카페 내도 될까?", "intent": "site_check", "regions": ["애월읍"], "industry": "비알콜 음료점업"},
+ {"id": 2, "q": "애월이랑 한림 중에 카페 어디가 나아?", "intent": "compare", "regions": ["애월읍", "한림읍"], "industry": "비알콜 음료점업"},
+ {"id": 3, "q": "카페 하기 좋은 동네 추천해줘", "intent": "recommend", "regions": [], "industry": "비알콜 음료점업"},
+ {"id": 4, "q": "노형동은 어떤 업종이 잘돼?", "intent": "region_profile", "regions": ["노형동"], "industry": null},
+ {"id": 5, "q": "성산 숙박업 비수기는 언제야?", "intent": "seasonality", "regions": ["성산읍"], "industry": "여관업"},
+ {"id": 6, "q": "제주 관광객 관련 데이터 뭐 있어?", "intent": "data_find", "regions": [], "industry": null},
+ {"id": 7, "q": "중문에서 게스트하우스 하면 경쟁 심해?", "intent": "site_check", "regions": ["중문동"], "industry": "여관업"},
+ {"id": 8, "q": "연동 편의점 주 고객은 누구야?", "intent": "site_check", "regions": ["연동"], "industry": "체인화 편의점"},
+ {"id": 9, "q": "함덕에 서핑샵 차리면 어때?", "intent": "site_check", "regions": ["조천읍"], "industry": "기타 수상오락 서비스업"},
+ {"id": 10, "q": "서귀포 올레시장 근처 기념품점 어때?", "intent": "site_check", "regions": ["중앙동"], "industry": "관광 민예품 및 선물용품 소매업"},
+ {"id": 11, "q": "이도2동 한식당 창업 괜찮을까?", "intent": "site_check", "regions": ["이도2동"], "industry": "한식 음식점업"},
+ {"id": 12, "q": "표선 vs 남원 펜션 비교해줘", "intent": "compare", "regions": ["표선면", "남원읍"], "industry": "여관업"},
+ {"id": 13, "q": "빵집 하기 좋은 지역 순위 알려줘", "intent": "recommend", "regions": [], "industry": "빵 및 과자류 소매업"},
+ {"id": 14, "q": "우도에서 렌터카 사업 어때?", "intent": "site_check", "regions": ["우도면"], "industry": "자동차 임대업"},
+ {"id": 15, "q": "월정리에 술집 내면 성수기가 언제야?", "intent": "seasonality", "regions": ["구좌읍"], "industry": "기타 주점업"},
+ {"id": 16, "q": "정방동 카페 경쟁 현황 알려줘", "intent": "site_check", "regions": ["정방동"], "industry": "비알콜 음료점업"},
+ {"id": 17, "q": "아라동에서 피자집 하면 고객층은?", "intent": "site_check", "regions": ["아라동"], "industry": "피자, 햄버거, 샌드위치 및 유사 음식점업"},
+ {"id": 18, "q": "유동인구 관련 제주 데이터 찾아줘", "intent": "data_find", "regions": [], "industry": null},
+ {"id": 19, "q": "화장품 가게 어디가 좋아?", "intent": "recommend", "regions": [], "industry": "화장품 및 방향제 소매업"},
+ {"id": 20, "q": "오늘 날씨 어때?", "intent": "unknown", "regions": [], "industry": null}
+]

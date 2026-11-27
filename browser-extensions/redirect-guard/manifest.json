@@ -1,0 +1,70 @@
+{
+ "manifest_version": 3,
+ "name": "리디렉션 가드",
+ "version": "1.1.0",
+ "description": "알리익스프레스 제휴 링크, 팝언더 광고, 자동 리디렉션을 막아요.",
+ "permissions": [
+  "declarativeNetRequest",
+  "declarativeNetRequestFeedback",
+  "storage",
+  "tabs",
+  "webNavigation"
+ ],
+ "host_permissions": [
+  "<all_urls>"
+ ],
+ "background": {
+  "service_worker": "background.js"
+ },
+ "declarative_net_request": {
+  "rule_resources": [
+   {
+    "id": "ads",
+    "enabled": true,
+    "path": "rules.json"
+   }
+  ]
+ },
+ "content_scripts": [
+  {
+   "matches": [
+    "<all_urls>"
+   ],
+   "js": [
+    "guard.js"
+   ],
+   "run_at": "document_start",
+   "all_frames": true,
+   "match_origin_as_fallback": true,
+   "world": "MAIN"
+  },
+  {
+   "matches": [
+    "<all_urls>"
+   ],
+   "js": [
+    "relay.js"
+   ],
+   "run_at": "document_start",
+   "all_frames": true,
+   "match_origin_as_fallback": true
+  }
+ ],
+ "web_accessible_resources": [
+  {
+   "resources": [
+    "blocked.html"
+   ],
+   "matches": [
+    "<all_urls>"
+   ]
+  }
+ ],
+ "action": {
+  "default_popup": "popup.html",
+  "default_title": "리디렉션 가드"
+ },
+ "icons": {
+  "128": "icon.png"
+ }
+}

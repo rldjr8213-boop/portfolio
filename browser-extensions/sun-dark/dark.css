@@ -1,0 +1,41 @@
+/* 해 따라 다크모드 v1.3.1 — html[data-sd-on] 일 때만 적용 (content.js 가 표시). :not(#\#) 는 사이트 !important 보다 우선하기 위한 장치 */
+html[data-sd-on]{color-scheme:dark!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-bg="1"],html[data-sd-on]:not(#\#):not(#\#)[data-sd-bg="1"]{background-color:#1c1d21!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-bg="2"],html[data-sd-on]:not(#\#):not(#\#)[data-sd-bg="2"]{background-color:#25262b!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-bg="3"],html[data-sd-on]:not(#\#):not(#\#)[data-sd-bg="3"]{background-color:#2f3036!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-bg="4"],html[data-sd-on]:not(#\#):not(#\#)[data-sd-bg="4"]{background-color:#3a3b41!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-gr]{background-image:none!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-bg]{border-color:#3c3d44!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-pb]::before,html[data-sd-on]:not(#\#):not(#\#) [data-sd-pa]::after{background-image:none!important;border-color:#3c3d44!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-pb="1"]::before,html[data-sd-on]:not(#\#):not(#\#) [data-sd-pa="1"]::after{background-color:#1c1d21!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-pb="2"]::before,html[data-sd-on]:not(#\#):not(#\#) [data-sd-pa="2"]::after{background-color:#25262b!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-pb="3"]::before,html[data-sd-on]:not(#\#):not(#\#) [data-sd-pa="3"]::after{background-color:#2f3036!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-pb="4"]::before,html[data-sd-on]:not(#\#):not(#\#) [data-sd-pa="4"]::after{background-color:#3a3b41!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-gr="b"],html[data-sd-on]:not(#\#):not(#\#) [data-sd-pb="fb"]::before,html[data-sd-on]:not(#\#):not(#\#) [data-sd-pa="fb"]::after{background-image:linear-gradient(to bottom,rgba(28,29,33,0),#1c1d21)!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-gr="t"],html[data-sd-on]:not(#\#):not(#\#) [data-sd-pb="ft"]::before,html[data-sd-on]:not(#\#):not(#\#) [data-sd-pa="ft"]::after{background-image:linear-gradient(to top,rgba(28,29,33,0),#1c1d21)!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-gr="r"],html[data-sd-on]:not(#\#):not(#\#) [data-sd-pb="fr"]::before,html[data-sd-on]:not(#\#):not(#\#) [data-sd-pa="fr"]::after{background-image:linear-gradient(to right,rgba(28,29,33,0),#1c1d21)!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-gr="l"],html[data-sd-on]:not(#\#):not(#\#) [data-sd-pb="fl"]::before,html[data-sd-on]:not(#\#):not(#\#) [data-sd-pa="fl"]::after{background-image:linear-gradient(to left,rgba(28,29,33,0),#1c1d21)!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg]{-webkit-text-fill-color:currentcolor!important;text-shadow:none!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="1"]{color:#e3e3e3!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="1+"]{color:#f5f5f5!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="r"]{color:#ff8a80!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="r+"]{color:#ffb4ad!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="o"]{color:#ffb74d!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="o+"]{color:#ffd08a!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="y"]{color:#fff176!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="y+"]{color:#fff7b0!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="g"]{color:#81c995!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="g+"]{color:#a8dcb6!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="c"]{color:#78d9ec!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="c+"]{color:#a9e8f4!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="b"]{color:#8ab4f8!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="b+"]{color:#b3cefb!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="p"]{color:#c58af9!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="p+"]{color:#dab4fb!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="k"]{color:#f48fb1!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="k+"]{color:#f8b7cd!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-fg="d"]{color:#1a1a1a!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-svg] :is(path,circle,rect,polygon,ellipse,text){fill:#e3e3e3!important}
+html[data-sd-on] input::placeholder,html[data-sd-on] textarea::placeholder{color:#9aa0a6!important;-webkit-text-fill-color:#9aa0a6!important}
+html[data-sd-on] ::selection{background:#2d5bd3!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-sd-on]:not(#\#):not(#\#) [data-sd-op]{opacity:.85!important}

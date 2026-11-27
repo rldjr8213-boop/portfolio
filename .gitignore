@@ -1,0 +1,37 @@
+# secrets & env
+.env
+.env.*
+!.env.example
+.dev.vars
+.relay_token
+
+# dependencies & build
+node_modules/
+dist/
+build/
+out/
+coverage/
+target/
+.cache/
+.next/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# keys & binaries
+*.apk
+*.aab
+*.jks
+*.keystore
+*.pem
+*.p12
+*.zip
+*.bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

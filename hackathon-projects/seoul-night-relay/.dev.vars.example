@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local wrangler dev / tests that need bindings.
+# Never commit .dev.vars. Do not put real production tokens in chat or git.
+SEOUL_OPENAPI_KEY=replace-with-local-or-production-key
+RELAY_TOKEN=replace-with-a-long-random-token

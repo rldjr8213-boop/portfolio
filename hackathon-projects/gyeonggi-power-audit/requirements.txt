@@ -1,0 +1,7 @@
+# 경량 GIS 의존성 (GDAL 불필요)
+shapely>=2.0
+pyshp>=2.3
+pyproj>=3.4
+numpy>=1.23
+# 선택: 리포트 스크린샷 검증 (tools/screenshot_report.py)
+# playwright>=1.40   # 설치 후: python3 -m playwright install chromium

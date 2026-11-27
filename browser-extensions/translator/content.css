@@ -1,0 +1,72 @@
+.bkt-pair {
+  display: inline;
+  white-space: inherit;
+}
+
+.bkt-tr {
+  display: inline;
+  white-space: inherit;
+}
+
+.bkt-orig {
+  display: inline;
+  margin-inline-start: 0.35em;
+  padding: 0 0.28em;
+  border-radius: 0.3em;
+  background: rgba(30, 58, 95, 0.08);
+  color: inherit;
+  font-size: 0.84em;
+  line-height: inherit;
+  opacity: 0.78;
+  white-space: inherit;
+}
+
+.bkt-orig::before {
+  content: "원문: ";
+  font-weight: 700;
+}
+
+.bkt-img-host {
+  position: absolute;
+  z-index: 2147483646;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bkt-img-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.bkt-img-line {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 253, 248, 0.9);
+  color: #1c1915;
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.bkt-img-toggle {
+  pointer-events: auto;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #1e3a5f;
+  color: #fff;
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}

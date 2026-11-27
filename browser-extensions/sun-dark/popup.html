@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font-family:"Malgun Gothic",sans-serif;width:250px;padding:12px;margin:0;background:#1e1e24;color:#eee}
+h3{margin:0 0 10px}.row{display:flex;justify-content:space-between;margin:4px 0;font-size:15px}
+.btns{display:flex;gap:6px;margin:12px 0}.btns button{flex:1;padding:8px 0;border:0;border-radius:8px;background:#33333d;color:#eee;cursor:pointer;font-size:13px}
+.btns button.on{background:#f5a623;color:#111;font-weight:bold}#loc{width:100%;padding:8px;border:0;border-radius:8px;background:#2d6cdf;color:#fff;cursor:pointer}
+small{color:#999}</style></head><body>
+<h3>🌗 해 따라 다크모드</h3>
+<div class="row"><span>지금</span><b id="now">-</b></div>
+<div class="row"><span>🌅 일출</span><b id="rise">-</b></div>
+<div class="row"><span>🌇 일몰</span><b id="set">-</b></div>
+<div class="btns"><button data-m="auto">자동</button><button data-m="dark">항상 다크</button><button data-m="light">항상 밝게</button></div>
+<button id="loc">📍 내 위치로 맞추기</button>
+<p><small>위치: <span id="place">-</span></small></p>
+<script src="popup.js"></script></body></html>

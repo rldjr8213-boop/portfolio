@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>바로번역 설정</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <p class="mark">바로번역</p>
+      <h1>설정</h1>
+      <p class="lead">기본은 키 없이 Google 번역과 Edge 번역을 번갈아 씁니다. 한곳이 바빠지면 잠시 쉬었다가 다른 엔진으로 이어갑니다. 일본어, 중국어(간체·번체), 영어, 러시아어를 한국어로 옮깁니다.</p>
+
+      <form id="form">
+        <section class="card">
+          <h2>화면</h2>
+          <label class="switch">
+            <input id="floatingButton" type="checkbox" />
+            <span>
+              <strong>선택 영역 번역 버튼</strong>
+              <small>웹페이지에서 텍스트를 선택하면 근처에 ‘한’ 버튼을 띄웁니다. 끄면 우클릭 메뉴와 단축키만 사용합니다.</small>
+            </span>
+          </label>
+          <label class="switch">
+            <input id="showOriginal" type="checkbox" />
+            <span>
+              <strong>원문 함께 보기</strong>
+              <small>번역문 옆에 원문을 함께 보여 줍니다. 팝업, 선택 번역, 페이지 번역에 적용되며 이미 번역한 페이지는 다시 번역할 때부터 반영됩니다.</small>
+            </span>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>번역 방식</h2>
+          <label class="choice">
+            <input type="radio" name="engineMode" value="auto" checked />
+            <span>
+              <strong>자동 (여러 엔진 번갈아)</strong>
+              <small>Google과 Edge를 번갈아 씁니다. 아래에 키를 넣으면 그 엔진도 함께 돌아가며, 모두 막히면 켠 경우에만 로컬 모델로 넘깁니다.</small>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="engineMode" value="fixed" />
+            <span>
+              <strong>엔진 하나만 사용</strong>
+              <small>고른 엔진만 사용합니다. 막히면 잠시 기다렸다가 같은 엔진으로 다시 시도합니다.</small>
+            </span>
+          </label>
+          <div id="fixed-fields" class="fields" hidden>
+            <label for="engine">사용할 엔진</label>
+            <select id="engine">
+              <option value="google">Google 번역</option>
+              <option value="edge">Edge 번역</option>
+              <option value="deepl">DeepL</option>
+              <option value="papago">파파고</option>
+              <option value="azure">Azure 번역</option>
+              <option value="local">로컬 모델</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>추가 엔진</h2>
+          <p class="hint">키를 비워 두면 그 엔진은 자동 회전에 들어가지 않습니다.</p>
+          <div class="fields">
+            <label for="deeplKey">DeepL API 키</label>
+            <div class="secret">
+              <input id="deeplKey" type="password" autocomplete="off" spellcheck="false" />
+              <button type="button" data-toggle="deeplKey">보기</button>
+            </div>
+            <label for="deeplEndpoint">DeepL 엔드포인트</label>
+            <select id="deeplEndpoint">
+              <option value="auto">자동 (키 끝의 :fx 로 구분)</option>
+              <option value="free">무료 (api-free.deepl.com)</option>
+              <option value="pro">Pro (api.deepl.com)</option>
+            </select>
+            <label for="papagoClientId">파파고 Client ID</label>
+            <input id="papagoClientId" type="text" autocomplete="off" spellcheck="false" />
+            <label for="papagoClientSecret">파파고 Client Secret</label>
+            <div class="secret">
+              <input id="papagoClientSecret" type="password" autocomplete="off" spellcheck="false" />
+              <button type="button" data-toggle="papagoClientSecret">보기</button>
+            </div>
+            <label for="azureKey">Azure Translator 키</label>
+            <div class="secret">
+              <input id="azureKey" type="password" autocomplete="off" spellcheck="false" />
+              <button type="button" data-toggle="azureKey">보기</button>
+            </div>
+            <label for="azureRegion">Azure 지역</label>
+            <input id="azureRegion" type="text" placeholder="예: koreacentral" autocomplete="off" spellcheck="false" />
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>로컬 모델</h2>
+          <label class="switch">
+            <input id="localEnabled" type="checkbox" />
+            <span>
+              <strong>온라인 엔진이 모두 막히면 로컬 모델 사용</strong>
+              <small>Ollama가 꺼져 있으면 조용히 건너뛰고, 한국어로 안내만 보여 줍니다. 평소 번역에는 쓰이지 않습니다.</small>
+            </span>
+          </label>
+          <div class="fields">
+            <label for="localBaseUrl">주소</label>
+            <input id="localBaseUrl" type="text" spellcheck="false" placeholder="http://localhost:11434" />
+            <label for="localModel">모델</label>
+            <input id="localModel" type="text" spellcheck="false" placeholder="qwen2.5:3b" />
+            <label for="localApiKey">API 키 (없으면 비움)</label>
+            <div class="secret">
+              <input id="localApiKey" type="password" autocomplete="off" spellcheck="false" />
+              <button type="button" data-toggle="localApiKey">보기</button>
+            </div>
+            <div class="actions">
+              <button id="test-local" type="button" class="ghost">연결 테스트</button>
+            </div>
+            <p id="local-status" role="status"></p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>이미지 글자</h2>
+          <p class="hint">기본은 확장 프로그램에 포함된 Tesseract입니다. 언어 데이터는 처음 번역할 때 받아 두고 다음에 다시 받지 않습니다. 80px보다 작은 아이콘은 일괄 번역에서 빠집니다.</p>
+          <div class="fields">
+            <label for="ocrEngine">OCR 엔진</label>
+            <select id="ocrEngine">
+              <option value="tesseract">Tesseract (기본, 키 없음)</option>
+              <option value="ollama">Ollama 비전 모델</option>
+            </select>
+            <label for="ocrModel">비전 모델 이름</label>
+            <input id="ocrModel" type="text" spellcheck="false" placeholder="qwen2.5vl" />
+          </div>
+        </section>
+
+        <div class="actions">
+          <button id="save" type="submit" class="primary">저장</button>
+          <button id="reset" type="button" class="ghost">기본값으로 되돌리기</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

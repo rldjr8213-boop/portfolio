@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "해 따라 다크모드",
+  "version": "1.3.1",
+  "description": "일몰이 되면 웹페이지를 다크모드로, 일출이 되면 원래대로 자동 전환해요.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "geolocation"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "shadow-css.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "css": [
+        "dark.css"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "해 따라 다크모드"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

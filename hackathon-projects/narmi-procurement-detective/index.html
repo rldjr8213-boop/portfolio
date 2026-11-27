@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="color-scheme" content="light" />
+  <title>나르미 공정조달 수사대: 들러리를 찾아라!</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="desk-parallax" aria-hidden="true">
+        <div class="px-glow"></div>
+        <div class="px-rays"></div>
+      </div>
+      <div id="fx-flash" hidden></div>
+      <div id="world">
+
+      <!-- TITLE -->
+      <section id="screen-title" class="screen is-on" aria-label="타이틀">
+        <div class="title-bg"></div>
+        <header class="title-top">
+          <img src="assets/logos/pps_logo_horiz.png" alt="조달청" class="logo-h" />
+          <button type="button" class="text-btn" id="btn-making-title">Made with AI</button>
+        </header>
+        <div class="title-hero">
+          <div class="title-cast">
+            <img src="assets/chars/narmi_3d.png" alt="나르미" class="hero-narmi" />
+            <img src="assets/chars/dali_3d.png" alt="달이" class="hero-dali" />
+          </div>
+          <div class="title-copy">
+            <p class="kicker">2026 조달청 AI 게임 · 방탈출·추리·액션 교육게임</p>
+            <h1>나르미 공정조달 수사대</h1>
+            <p class="subtitle">들러리를 찾아라!</p>
+            <p class="lead">🔗 흔적을 잇고 🔨 도장을 찍어요 · 11분 방탈출</p>
+            <div class="title-actions">
+              <button type="button" class="btn primary xl" id="btn-start">본부 입장</button>
+              <button type="button" class="btn ghost xl" id="btn-bank-title">사건은행 18건</button>
+            </div>
+            <p class="tiny-credit">캐릭터·로고 ⓒ조달청(공모전 배포 자료) · 모든 업체·기관명은 가상입니다</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ROOM (escape HQ) -->
+      <section id="screen-room" class="screen" aria-label="수사본부">
+        <div class="room-scene" id="room-scene">
+          <div class="room-wall"></div>
+          <div class="room-floor"></div>
+          <div class="room-desk"></div>
+          <div class="prop-cork" aria-hidden="true"></div>
+          <div class="prop-monitor"><div class="monitor-face"><p>사건 모니터</p></div></div>
+          <div class="prop-lamp"></div>
+          <div class="prop-safe"></div>
+          <div class="prop-cabinet"></div>
+          <div class="prop-drawer"></div>
+          <div class="prop-door"><span class="door-panel"></span></div>
+          <div class="prop-clock" id="room-clock-face">11:00</div>
+          <img src="assets/chars/narmi_3d.png" alt="" class="room-narmi" />
+          <img src="assets/chars/dali_3d.png" alt="" class="room-dali" />
+          <div class="hotspot-layer"></div>
+        </div>
+        <p class="room-brief" id="room-brief">수사본부에 들어왔습니다. 단서를 살피세요.</p>
+        <div class="room-toast" id="room-toast" hidden></div>
+        <div id="dali-hint-box" class="dali-hint-box" hidden></div>
+      </section>
+
+      <!-- PLAY -->
+      <section id="screen-play" class="screen" aria-label="수사 책상">
+        <header class="desk-bar">
+          <img src="assets/logos/pps_logo_horiz.png" alt="조달청" class="logo-h sm" />
+          <div class="desk-title">
+            <strong>나르미 공정조달 수사대</strong>
+            <span id="mode-label">본편 수사</span>
+          </div>
+          <div class="desk-meta">
+            <span id="case-counter">사건 1 / 5</span>
+            <span id="score-label">점수 0</span>
+          </div>
+          <div class="gauge-wrap" title="공정위 BRIAS 지표 참고 교육용 점수">
+            <div class="gauge-label">담합징후 게이지<br /><em>(공정위 BRIAS 지표 참고)</em></div>
+            <div class="gauge-track" aria-hidden="true">
+              <div class="gauge-fill" id="gauge-fill"></div>
+              <div class="gauge-mark" style="left:80%"></div>
+            </div>
+            <div class="gauge-score" id="gauge-score">0</div>
+          </div>
+          <div class="timer-wrap" id="timer-wrap" title="남은 수사 시간">
+            <svg class="timer-ring" viewBox="0 0 36 36" aria-hidden="true">
+              <circle class="timer-bg" cx="18" cy="18" r="15.5"></circle>
+              <circle class="timer-fg" id="timer-fg" cx="18" cy="18" r="15.5"></circle>
+            </svg>
+            <div class="timer-read" id="timer-read">30</div>
+          </div>
+          <div class="combo-wrap" id="combo-wrap" hidden>
+            <span class="combo-label">콤보</span>
+            <span class="combo-num" id="combo-num">x1</span>
+            <div class="combo-meter"><i id="combo-bar"></i></div>
+          </div>
+          <div class="desk-tools">
+            <button type="button" class="icon-btn" id="btn-sound" title="소리" aria-label="소리">🔊</button>
+            <button type="button" class="icon-btn" id="btn-quality" title="효과 품질: 높음" aria-label="효과 품질">✨</button>
+            <button type="button" class="icon-btn" id="btn-bank" title="사건은행" aria-label="사건은행">🗂️</button>
+            <button type="button" class="icon-btn" id="btn-making" title="제작 노트" aria-label="제작 노트">📝</button>
+            <button type="button" class="icon-btn" id="btn-home" title="처음으로" aria-label="처음으로">🏠</button>
+          </div>
+        </header>
+
+        <div class="desk-body">
+          <aside class="col-narmi">
+            <div class="portrait-frame">
+              <img id="narmi-portrait" src="assets/chars/narmi_3d.png" alt="수사관 나르미" />
+            </div>
+            <p class="portrait-name">수사관 나르미</p>
+            <div class="bubble" id="narmi-bubble">두 개의 흔적을 연결한 뒤에 도장을 찍어요.</div>
+          </aside>
+
+          <main class="col-desk">
+            <div class="dossier-head" id="dossier-head"></div>
+            <div class="case-tools" id="case-tools" hidden></div>
+            <div class="cards-row" id="cards-row"></div>
+            <svg class="string-layer" id="string-layer" aria-hidden="true"></svg>
+          </main>
+
+          <aside class="col-dali">
+            <div class="portrait-frame dali">
+              <img id="dali-portrait" src="assets/chars/dali_3d.png" alt="조달 파트너 달이" />
+            </div>
+            <p class="portrait-name">파트너 달이</p>
+            <button type="button" class="btn dali" id="btn-dali">달이 AI 분석 <small id="dali-left">3</small></button>
+            <p class="dali-cap">조달청 AI 에이전트를 모티브로 한 오프라인 로컬 분석 도우미</p>
+          </aside>
+        </div>
+
+        <footer class="desk-foot">
+          <div class="link-tray" id="link-tray">
+            <span class="muted">아직 연결된 증거가 없습니다. 돋보기로 스캔하거나, 흔적을 끌어 이으세요.</span>
+          </div>
+          <div class="stamps" id="stamps">
+            <button type="button" class="stamp clean" data-stamp="clean" disabled>정상 낙찰</button>
+            <button type="button" class="stamp referral" data-stamp="referral" disabled>공정위 조사의뢰</button>
+            <button type="button" class="stamp sanction" data-stamp="sanction" disabled>제재·환수</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- RESULT (between cases) -->
+      <section id="screen-result" class="screen" aria-label="수사 결과">
+        <div class="result-card" id="result-card"></div>
+      </section>
+
+      <!-- ENDING -->
+      <section id="screen-ending" class="screen" aria-label="엔딩">
+        <div class="ending-bg"></div>
+        <div class="ending-grid">
+          <img src="assets/chars/narmi_3d.png" alt="" class="end-narmi" />
+          <div class="ending-copy" id="ending-copy"></div>
+          <img src="assets/chars/dali_3d.png" alt="" class="end-dali" />
+        </div>
+      </section>
+
+      </div><!-- /#world -->
+
+
+      <div id="escape-hud" hidden>
+        <div class="esc-clock-wrap" title="본부 제한 시간">
+          <span class="esc-label">본부 타이머</span>
+          <strong id="stage-clock">11:00</strong>
+        </div>
+        <div id="inv-bar" class="inv-bar" aria-label="소지품"></div>
+        <button type="button" class="icon-btn" id="btn-room-notebook" data-qa="room-notebook">📒 수사 수첩</button>
+        <button type="button" class="icon-btn" id="btn-room-hint">달이 힌트 <small id="hint-left">3</small></button>
+        <span id="escape-record" class="esc-record"></span>
+        <button type="button" class="icon-btn" id="btn-back-room" hidden>본부로</button>
+      </div>
+      <div id="puzzle-layer" class="puzzle-layer" hidden></div>
+
+      <div id="timer-hud" class="timer-hud" hidden>
+        <!-- mirrored? actual timer lives in desk-bar; this is a spare -->
+      </div>
+      <div id="scanner" class="scanner" hidden aria-label="단서 돋보기">
+        <span class="scan-glass"></span>
+        <span class="scan-sweep"></span>
+      </div>
+      <div id="stamp-gauge" class="stamp-gauge" hidden>
+        <span class="sg-label">타이밍 보너스 게이지 (가운데 +50 · 선택)</span>
+        <div class="sg-track">
+          <div class="sg-sweet"></div>
+          <div class="sg-needle" id="sg-needle"></div>
+        </div>
+        <button type="button" class="btn primary sg-stamp-btn" id="sg-stamp" data-qa="sg-stamp">🔨 도장 찍기</button>
+      </div>
+      <div id="action-banner" class="action-banner" hidden></div>
+      <div id="cutin" class="cutin" hidden>
+        <div class="cutin-speed"></div>
+        <img src="assets/chars/narmi_3d.png" alt="" class="cutin-narmi" />
+        <div class="cutin-copy">
+          <p class="cutin-kicker">최종 사건</p>
+          <h2 class="cutin-title">시설공사 수사</h2>
+          <p class="cutin-sub">흔적 세 쌍을 이으세요</p>
+        </div>
+        <img src="assets/chars/dali_3d.png" alt="" class="cutin-dali" />
+      </div>
+      <div id="wipe" class="wipe" hidden></div>
+      <div id="demo-caption" hidden></div>
+      <div id="made-ai-overlay" hidden>
+        <div class="mw">Made with AI</div>
+        <small>생성형 AI로 초안 · 사람이 정책 용어를 검수</small>
+      </div>
+    </div>
+  </div>
+
+  <div id="portrait-lock" hidden>
+    <img src="assets/chars/narmi_2d_walk.png" alt="" />
+    <p>📱↻ 가로로 돌려 주세요</p>
+    <small>수사 책상은 가로 화면에 맞춰져 있어요.<br>휴대폰의 ‘자동 회전’을 켜고 가로로 돌리면 바로 이어집니다.</small>
+  </div>
+
+  <!-- MODALS (outside stage scaling? inside stage is better so they scale) -->
+  <!-- actually put inside #stage so they scale with the game -->
+
+  <script>
+    /* move portals are created in UI inside #stage */
+  </script>
+  <script src="js/clock.js"></script>
+  <script src="js/cases-data.js"></script>
+  <script src="js/room-data.js"></script>
+  <script src="js/hq-art.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/action.js"></script>
+  <script src="js/casework.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/trailer.js"></script>
+</body>
+</html>

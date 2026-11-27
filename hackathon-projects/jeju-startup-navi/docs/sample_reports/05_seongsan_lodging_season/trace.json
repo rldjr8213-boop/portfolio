@@ -1,0 +1,163 @@
+{
+ "question": "성산 숙박업 비수기는 언제야?",
+ "intent": {
+  "question": "성산 숙박업 비수기는 언제야?",
+  "intent": "seasonality",
+  "regions": [
+   "성산읍"
+  ],
+  "industry": "여관업",
+  "industry_word": "숙박",
+  "focus": [
+   "season"
+  ],
+  "parser": "rule",
+  "notes": []
+ },
+ "trace": [
+  {
+   "step": "1. 질문 이해",
+   "detail": "규칙 파서 → 의도=seasonality, 지역=['성산읍'], 업종=여관업 ('숙박'→여관업)"
+  },
+  {
+   "step": "2. 데이터 찾기",
+   "detail": "큐레이션 카탈로그에서 746(local), 748(local), 495(login), 837(login) 선택 · 허브 공개 메타 1,258건 검색 결과 5건"
+  },
+  {
+   "step": "3. 도구 계획",
+   "detail": "seasonality → sales_overview → customer_mix → competition → cross_check"
+  },
+  {
+   "step": "4. 도구 실행: seasonality",
+   "detail": "성공 · 수치 8개"
+  },
+  {
+   "step": "4. 도구 실행: sales_overview",
+   "detail": "성공 · 수치 11개"
+  },
+  {
+   "step": "4. 도구 실행: customer_mix",
+   "detail": "성공 · 수치 11개"
+  },
+  {
+   "step": "4. 도구 실행: competition",
+   "detail": "성공 · 수치 7개"
+  },
+  {
+   "step": "4. 도구 실행: cross_check",
+   "detail": "성공 · 수치 3개"
+  },
+  {
+   "step": "5. 수치 검증",
+   "detail": "리포트 숫자 77개 중 미검증 0개 → 통과"
+  },
+  {
+   "step": "6. 리포트 작성",
+   "detail": "템플릿 리포트, 차트 5개"
+  }
+ ],
+ "facts": {
+  "seasonality.peak_month": 8,
+  "seasonality.peak_index": 135.8365786477413,
+  "seasonality.low_month": 2,
+  "seasonality.low_index": 73.18386474000012,
+  "seasonality.peak_low_ratio": 1.8561000998010577,
+  "seasonality.season_cv": 18.10898268693584,
+  "seasonality.tourist_share_peak_month": 65.32793488455947,
+  "seasonality.tourist_share_low_month": 56.43923438578167,
+  "seasonality._tbl_0_월": 1.0,
+  "seasonality._tbl_0_계절지수": 107.7,
+  "seasonality._tbl_0_관광객비중(%)": 41.7,
+  "seasonality._tbl_1_월": 2.0,
+  "seasonality._tbl_1_계절지수": 73.2,
+  "seasonality._tbl_1_관광객비중(%)": 56.4,
+  "seasonality._tbl_2_월": 3.0,
+  "seasonality._tbl_2_계절지수": 75.4,
+  "seasonality._tbl_2_관광객비중(%)": 58.1,
+  "seasonality._tbl_3_월": 4.0,
+  "seasonality._tbl_3_계절지수": 90.7,
+  "seasonality._tbl_3_관광객비중(%)": 56.5,
+  "seasonality._tbl_4_월": 5.0,
+  "seasonality._tbl_4_계절지수": 101.3,
+  "seasonality._tbl_4_관광객비중(%)": 53.7,
+  "seasonality._tbl_5_월": 6.0,
+  "seasonality._tbl_5_계절지수": 117.5,
+  "seasonality._tbl_5_관광객비중(%)": 49.9,
+  "seasonality._tbl_6_월": 7.0,
+  "seasonality._tbl_6_계절지수": 117.9,
+  "seasonality._tbl_6_관광객비중(%)": 60.5,
+  "seasonality._tbl_7_월": 8.0,
+  "seasonality._tbl_7_계절지수": 135.8,
+  "seasonality._tbl_7_관광객비중(%)": 65.3,
+  "seasonality._tbl_8_월": 9.0,
+  "seasonality._tbl_8_계절지수": 100.9,
+  "seasonality._tbl_8_관광객비중(%)": 54.0,
+  "seasonality._tbl_9_월": 10.0,
+  "seasonality._tbl_9_계절지수": 99.4,
+  "seasonality._tbl_9_관광객비중(%)": 55.8,
+  "seasonality._tbl_10_월": 11.0,
+  "seasonality._tbl_10_계절지수": 86.2,
+  "seasonality._tbl_10_관광객비중(%)": 49.1,
+  "seasonality._tbl_11_월": 12.0,
+  "seasonality._tbl_11_계절지수": 94.1,
+  "seasonality._tbl_11_관광객비중(%)": 51.1,
+  "sales_overview.amount_2019": 2632655103,
+  "sales_overview.amount_month_avg_2019": 219387925.25,
+  "sales_overview.users_2019": 33201.0,
+  "sales_overview.rank_2019": 10,
+  "sales_overview.n_regions": 41,
+  "sales_overview.share_island_2019": 4.486542566094333,
+  "sales_overview.growth_17_19": 21.056776417511912,
+  "sales_overview.covid_change": -28.90828794671757,
+  "sales_overview.covid_change_island": -52.139006645598116,
+  "sales_overview.recovery_21": -19.904186977277384,
+  "sales_overview.recovery_21_island": -21.06144732127505,
+  "sales_overview._tbl_0_연간 이용금액(원)": 2174727579.0,
+  "sales_overview._tbl_1_연간 이용금액(원)": 2632655103.0,
+  "customer_mix.share_resident": 6.851622599346618,
+  "customer_mix.island_share_resident": 9.233708308165722,
+  "customer_mix.share_dom_tourist": 57.357325244741716,
+  "customer_mix.island_share_dom_tourist": 36.72353957710521,
+  "customer_mix.share_foreign": 0.0395798142647932,
+  "customer_mix.island_share_foreign": 0.27748017602531455,
+  "customer_mix.share_corp": 35.751472341646874,
+  "customer_mix.island_share_corp": 53.765271938703755,
+  "customer_mix.share_tourist": 57.39690505900651,
+  "customer_mix.island_share_tourist": 37.00101975313052,
+  "customer_mix.tourist_dependency_index": 1.5512249511488225,
+  "customer_mix._tbl_0_이 지역(%)": 6.9,
+  "customer_mix._tbl_0_제주 전체(%)": 9.2,
+  "customer_mix._tbl_1_이 지역(%)": 57.4,
+  "customer_mix._tbl_1_제주 전체(%)": 36.7,
+  "customer_mix._tbl_2_이 지역(%)": 0.0,
+  "customer_mix._tbl_2_제주 전체(%)": 0.3,
+  "customer_mix._tbl_3_이 지역(%)": 35.8,
+  "customer_mix._tbl_3_제주 전체(%)": 53.8,
+  "competition.shops_now": 438,
+  "competition.shops_island": 7423,
+  "competition.shops_rank": 6,
+  "competition.shops_share": 5.9005792806143065,
+  "competition.shops_all_here": 1847,
+  "competition.ind_share_of_local": 23.714131023280995,
+  "competition.saturation_index": 1.3151729184976693,
+  "competition._tbl_0_점포 수": 386.0,
+  "competition._tbl_1_점포 수": 48.0,
+  "competition._tbl_2_점포 수": 4.0,
+  "cross_check.match_746_758": 100.0,
+  "cross_check.cells_exact_match": 97.23899913718724,
+  "cross_check.cells_compared": 1159
+ },
+ "verification": {
+  "report": {
+   "total_numbers": 127,
+   "unverified": [],
+   "passed": true
+  },
+  "first_pass": {
+   "total_numbers": 77,
+   "unverified": [],
+   "passed": true
+  }
+ },
+ "elapsed_s": 0.63
+}

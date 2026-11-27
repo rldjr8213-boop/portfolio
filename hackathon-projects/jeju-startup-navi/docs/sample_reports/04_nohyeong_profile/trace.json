@@ -1,0 +1,141 @@
+{
+ "question": "노형동은 어떤 업종이 잘돼?",
+ "intent": {
+  "question": "노형동은 어떤 업종이 잘돼?",
+  "intent": "region_profile",
+  "regions": [
+   "노형동"
+  ],
+  "industry": null,
+  "industry_word": null,
+  "focus": [],
+  "parser": "rule",
+  "notes": []
+ },
+ "trace": [
+  {
+   "step": "1. 질문 이해",
+   "detail": "규칙 파서 → 의도=region_profile, 지역=['노형동'], 업종=-"
+  },
+  {
+   "step": "2. 데이터 찾기",
+   "detail": "큐레이션 카탈로그에서 748(local), 758(local), 746(local), shops(local), 1048(local), 495(login) 선택 · 허브 공개 메타 1,258건 검색 결과 5건"
+  },
+  {
+   "step": "3. 도구 계획",
+   "detail": "region_profile → footfall → cross_check"
+  },
+  {
+   "step": "4. 도구 실행: region_profile",
+   "detail": "성공 · 수치 25개"
+  },
+  {
+   "step": "4. 도구 실행: footfall",
+   "detail": "성공 · 수치 6개"
+  },
+  {
+   "step": "4. 도구 실행: cross_check",
+   "detail": "성공 · 수치 3개"
+  },
+  {
+   "step": "5. 수치 검증",
+   "detail": "리포트 숫자 67개 중 미검증 0개 → 통과"
+  },
+  {
+   "step": "6. 리포트 작성",
+   "detail": "템플릿 리포트, 차트 1개"
+  }
+ ],
+ "facts": {
+  "region_profile.top1_ind": "한식 음식점업",
+  "region_profile.top1_amount": 47111.2,
+  "region_profile.top1_lq": 1.24,
+  "region_profile.top2_ind": "슈퍼마켓",
+  "region_profile.top2_amount": 14891.9,
+  "region_profile.top2_lq": 0.94,
+  "region_profile.top3_ind": "차량용 주유소 운영업",
+  "region_profile.top3_amount": 12649.6,
+  "region_profile.top3_lq": 0.85,
+  "region_profile.top4_ind": "체인화 편의점",
+  "region_profile.top4_amount": 8807.0,
+  "region_profile.top4_lq": 1.0,
+  "region_profile.top5_ind": "기타음식료품위주종합소매업",
+  "region_profile.top5_amount": 6774.9,
+  "region_profile.top5_lq": 1.42,
+  "region_profile.spec1_ind": "차량용 가스 충전업",
+  "region_profile.spec1_lq": 2.44,
+  "region_profile.spec2_ind": "피자, 햄버거, 샌드위치 및 유사 음식점업",
+  "region_profile.spec2_lq": 1.86,
+  "region_profile.spec3_ind": "여행사업",
+  "region_profile.spec3_lq": 1.69,
+  "region_profile.spec4_ind": "육류 소매업",
+  "region_profile.spec4_lq": 1.53,
+  "region_profile.spec5_ind": "기타음식료품위주종합소매업",
+  "region_profile.spec5_lq": 1.42,
+  "region_profile._tbl_0_2019 이용금액(백만원)": 47111.2,
+  "region_profile._tbl_0_지역 내 비중(%)": 28.4,
+  "region_profile._tbl_0_특화도(LQ)": 1.24,
+  "region_profile._tbl_0_관광객 비중(%)": 24.1,
+  "region_profile._tbl_1_2019 이용금액(백만원)": 14891.9,
+  "region_profile._tbl_1_지역 내 비중(%)": 9.0,
+  "region_profile._tbl_1_특화도(LQ)": 0.94,
+  "region_profile._tbl_1_관광객 비중(%)": 10.8,
+  "region_profile._tbl_2_2019 이용금액(백만원)": 12649.6,
+  "region_profile._tbl_2_지역 내 비중(%)": 7.6,
+  "region_profile._tbl_2_특화도(LQ)": 0.85,
+  "region_profile._tbl_2_관광객 비중(%)": 15.5,
+  "region_profile._tbl_3_2019 이용금액(백만원)": 8807.0,
+  "region_profile._tbl_3_지역 내 비중(%)": 5.3,
+  "region_profile._tbl_3_특화도(LQ)": 1.0,
+  "region_profile._tbl_3_관광객 비중(%)": 27.8,
+  "region_profile._tbl_4_2019 이용금액(백만원)": 6774.9,
+  "region_profile._tbl_4_지역 내 비중(%)": 4.1,
+  "region_profile._tbl_4_특화도(LQ)": 1.42,
+  "region_profile._tbl_4_관광객 비중(%)": 10.7,
+  "region_profile._tbl_5_2019 이용금액(백만원)": 4316.5,
+  "region_profile._tbl_5_지역 내 비중(%)": 2.6,
+  "region_profile._tbl_5_특화도(LQ)": 1.03,
+  "region_profile._tbl_5_관광객 비중(%)": 19.3,
+  "region_profile._tbl_6_2019 이용금액(백만원)": 4011.8,
+  "region_profile._tbl_6_지역 내 비중(%)": 2.4,
+  "region_profile._tbl_6_특화도(LQ)": 1.15,
+  "region_profile._tbl_6_관광객 비중(%)": 17.5,
+  "region_profile._tbl_7_2019 이용금액(백만원)": 3489.5,
+  "region_profile._tbl_7_지역 내 비중(%)": 2.1,
+  "region_profile._tbl_7_특화도(LQ)": 1.53,
+  "region_profile._tbl_7_관광객 비중(%)": 11.0,
+  "region_profile._tbl_8_2019 이용금액(백만원)": 3139.5,
+  "region_profile._tbl_8_지역 내 비중(%)": 1.9,
+  "region_profile._tbl_8_특화도(LQ)": 0.66,
+  "region_profile._tbl_8_관광객 비중(%)": 29.0,
+  "region_profile._tbl_9_2019 이용금액(백만원)": 2961.4,
+  "region_profile._tbl_9_지역 내 비중(%)": 1.8,
+  "region_profile._tbl_9_특화도(LQ)": 1.86,
+  "region_profile._tbl_9_관광객 비중(%)": 17.0,
+  "footfall.pop_total_month": 26822431.279666666,
+  "footfall.visit_share": 29.654187813552227,
+  "footfall.res_share": 62.00513349228354,
+  "footfall.work_share": 8.340678694164232,
+  "footfall.pop_rank": 1,
+  "footfall.island_visit_share": 37.332284750233974,
+  "footfall._tbl_0_월평균(인·시간)": 16631284.0,
+  "footfall._tbl_1_월평균(인·시간)": 2237172.0,
+  "footfall._tbl_2_월평균(인·시간)": 7953974.0,
+  "cross_check.match_746_758": 100.0,
+  "cross_check.cells_exact_match": 97.23899913718724,
+  "cross_check.cells_compared": 1159
+ },
+ "verification": {
+  "report": {
+   "total_numbers": 111,
+   "unverified": [],
+   "passed": true
+  },
+  "first_pass": {
+   "total_numbers": 67,
+   "unverified": [],
+   "passed": true
+  }
+ },
+ "elapsed_s": 0.18
+}

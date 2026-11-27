@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Uses D1 (Workers Free, no payment method). Do not bind or touch other Workers or D1 databases.
+  "name": "seoul-night-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-25",
+  // allow_custom_ports is default on this date, required for http://openapi.seoul.go.kr:8088
+  "workers_dev": true,
+  "preview_urls": false,
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "triggers": {
+    // 17:00–01:50 KST == 08:00–16:50 UTC, every 10 minutes (54 ticks/day)
+    "crons": ["*/10 8-16 * * *"]
+  },
+  "vars": {
+    "SEOUL_API_BASE": "http://openapi.seoul.go.kr:8088",
+    "DAILY_CALL_BUDGET": "900",
+    // Official AREA_CD values from data/places121.json (121-place list).
+    // 16 areas × 54 ticks = 864 calls/day, under the 900 daily budget.
+    "COLLECT_AREAS": "POI105,POI072,POI126,POI130,POI063,POI009,POI088,POI064,POI006,POI083,POI002,POI024,POI093,POI025,POI007,POI068"
+  },
+  "secrets": {
+    "required": ["SEOUL_OPENAPI_KEY", "RELAY_TOKEN"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "seoul-night-citydata",
+      "database_id": "YOUR_D1_DATABASE_ID"
+    }
+  ]
+}
